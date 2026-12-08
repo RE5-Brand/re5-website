@@ -1,173 +1,167 @@
-import React from "react";
-import { Answers, DriverKey } from "../../../lib/assessment/types";
-import {
-  calculateScores,
-  getScoreBand,
-  internalToDisplay,
-  getSeverityLabel,
-  getSortedDrivers,
-  getFamilyHistoryPoints,
-} from "../../../lib/assessment/scoring";
-import { assignPhenotype } from "../../../lib/assessment/phenotype";
-import {
-  GENERAL_PLAN_ITEMS,
-  PLAN_CLOSING_DEFAULT,
-  PLAN_CLOSING_LOW_PRESSURE,
-  PLAN_INTRO_STRESS_TELOGEN,
-} from "../../../lib/assessment/copy";
-import { HeadlineScore } from "./HeadlineScore";
+import React, { useState } from "react";
+import { Reading } from "../../../lib/assessment/types";
+import { COPY, DRIVER_TOOLS, SCREEN_CARDS, SCREEN_ORDER, toolsPhrase } from "../../../lib/assessment/copy";
+import { joinWaitlist } from "../../../lib/assessment/kit";
+import { trackEvent } from "../../../lib/assessment/analytics";
+import { Headline, Seal } from "../components/Marks";
 import { DriverCard } from "./DriverCard";
-import { PhenotypeBlock } from "./PhenotypeBlock";
-import { LossCurveGraph } from "./LossCurveGraph";
-import { PercentileGraph } from "./PercentileGraph";
-import { ConceptSolutionBlock } from "./ConceptSolutionBlock";
-import { GeneralPlanItem } from "./GeneralPlanItem";
-import { CTA } from "./CTA";
+import { Wheel } from "./Wheel";
 
-interface ResultsPageProps {
-  answers: Answers;
+// Batch 2, as ruled 2026-11-04. Blocks top to bottom; a block that does not apply does not show.
+// When the answers point to another type (scarring, patches, pulling, a sudden shed with no slow loss before it),
+// no drivers, no stage and no offer show: the advice instead.
+
+/** The founder video (GTM §4.2), hidden until the shoot. Set the URL to show it. */
+const FOUNDER_VIDEO_URL: string | null = null;
+
+function today(): string {
+  return new Date().toISOString().slice(0, 10);
 }
 
-const DRIVER_KEYS: DriverKey[] = [
-  "hormonal",
-  "inflammatory",
-  "oxidative",
-  "vascular",
-  "nutritional",
-  "fibrosis",
-  "growth_signalling",
-  "microenvironment",
-];
+export function ResultsPage({ reading: r, email }: { reading: Reading; email: string }) {
+  const [joined, setJoined] = useState(false);
+  const screens = SCREEN_ORDER.filter((s) => r.screens.includes(s));
+  const quiet = !r.otherType && r.loud.length === 0;
+  const loudTools = r.loud[0] ? toolsPhrase(DRIVER_TOOLS[r.loud[0].key]) : "";
 
-const CONCEPT_THRESHOLD = 5;
-
-export function ResultsPage({ answers }: ResultsPageProps) {
-  const scores = calculateScores(answers);
-  const phenotype = assignPhenotype(answers);
-  const band = getScoreBand(scores.headlineScore);
-  const currentAge =
-    typeof answers["Q02_AGE"] === "number"
-      ? answers["Q02_AGE"]
-      : parseInt(answers["Q02_AGE"] as string, 10) || 30;
-  const familyHistoryPoints = getFamilyHistoryPoints(answers);
-
-  const sorted = getSortedDrivers(scores.drivers);
-  const elevatedDrivers = sorted.filter(
-    (d) => d.score >= CONCEPT_THRESHOLD
-  );
-
-  const showLossCurve = phenotype.specialCase !== "autoimmune";
-
-  const planClosing =
-    phenotype.specialCase === "low_pressure"
-      ? PLAN_CLOSING_LOW_PRESSURE
-      : PLAN_CLOSING_DEFAULT;
+  const step2 = r.otherType ? COPY.step2Other : quiet ? COPY.step2Quiet : COPY.step2(loudTools);
 
   return (
-    <div className="results-page">
-      {/* 1 — Headline Score */}
-      <HeadlineScore score={scores.headlineScore} band={band} />
+    <div className="result">
+      {/* 1 · Title, and 2 · the screens, on Paper */}
+      <section className="result-paper">
+        <Headline text={r.otherType ? COPY.otherTitle : COPY.title} word={r.otherType ? "different" : COPY.titleWord} />
+        {!r.otherType && <p className="lede-ink">{COPY.subtitle}</p>}
 
-      <div className="results-divider" />
-
-      {/* 2 — Driver Cards */}
-      <section className="results-section">
-        <div className="eyebrow" style={{ marginBottom: 8 }}>
-          Your Eight Biological Drivers
-        </div>
-        <p className="results-lead">
-          Your score is the sum of eight underlying biological drivers. Here's
-          how each is firing.
-        </p>
-        <div className="driver-cards-grid">
-          {DRIVER_KEYS.map((key) => {
-            const display = internalToDisplay(scores.drivers[key]);
-            const severity = getSeverityLabel(display);
-            return (
-              <DriverCard
-                key={key}
-                driverKey={key}
-                displayScore={display}
-                severity={severity}
-              />
-            );
-          })}
-        </div>
-      </section>
-
-      <div className="results-divider" />
-
-      {/* 3 — Phenotype */}
-      <PhenotypeBlock phenotype={phenotype} />
-
-      <div className="results-divider" />
-
-      {/* 4 — Loss Curve Graph */}
-      {showLossCurve && (
-        <>
-          <LossCurveGraph
-            currentAge={currentAge}
-            phenotypeName={phenotype.phenotype}
-            stage={phenotype.stage}
-            variant={phenotype.variant}
-            familyHistoryPoints={familyHistoryPoints}
-          />
-          <div className="results-divider" />
-        </>
-      )}
-
-      {/* 5 — Percentile Graph */}
-      <PercentileGraph headlineScore={scores.headlineScore} />
-
-      <div className="results-divider" />
-
-      {/* 6 — Concept Solutions */}
-      {elevatedDrivers.length > 0 && (
-        <>
-          <section className="results-section">
-            <div className="eyebrow" style={{ marginBottom: 8 }}>
-              What to Address
-            </div>
-            <p className="results-lead">
-              Concept-level solutions for your elevated drivers — the
-              principles behind what any effective protocol needs to do.
-            </p>
-            <div className="concept-solutions-list">
-              {elevatedDrivers.map((d) => (
-                <ConceptSolutionBlock key={d.key} driverKey={d.key} />
-              ))}
-            </div>
-          </section>
-          <div className="results-divider" />
-        </>
-      )}
-
-      {/* 7 — General Plan */}
-      <section className="results-section">
-        <div className="eyebrow" style={{ marginBottom: 8 }}>
-          The Six Foundations
-        </div>
-        {phenotype.specialCase === "stress_telogen" && (
-          <p className="results-lead plan-intro-stress">
-            {PLAN_INTRO_STRESS_TELOGEN}
-          </p>
-        )}
-        <p className="results-lead">
-          Six habits that support every hair protocol — regardless of your
-          phenotype.
-        </p>
-        <div className="plan-items-list">
-          {GENERAL_PLAN_ITEMS.map((item, i) => (
-            <GeneralPlanItem key={item.id} item={item} index={i} />
+        {r.otherType &&
+          screens.map((s) => (
+            <article key={s} className="frost screen-card">
+              <div className="label">Check this first</div>
+              <h3>{SCREEN_CARDS[s].title}</h3>
+              <p>{SCREEN_CARDS[s].body}</p>
+            </article>
           ))}
-        </div>
-        <p className="plan-closing">{planClosing}</p>
+        {r.otherType && <p className="body">{COPY.otherBody}</p>}
+
+        {r.under18 && (
+          <article className="frost screen-card">
+            <div className="label">Under 18</div>
+            <p>{r.otherType || quiet ? COPY.under18Other : COPY.under18}</p>
+          </article>
+        )}
+        {r.testosterone && (
+          <article className="frost screen-card">
+            <div className="label">Prescribed testosterone or hormone therapy</div>
+            <p>{COPY.testosterone}</p>
+          </article>
+        )}
+        {r.booster && (
+          <article className="frost screen-card">
+            <div className="label">A testosterone booster</div>
+            <p>{COPY.booster}</p>
+          </article>
+        )}
+        {!r.otherType && r.shedOnPattern && (
+          <article className="frost screen-card">
+            <div className="label">A shed on top</div>
+            <h3>{SCREEN_CARDS.shed.title}</h3>
+            <p>{SCREEN_CARDS.shed.body}</p>
+            <p>{COPY.shedOnPattern}</p>
+          </article>
+        )}
       </section>
 
-      <div className="results-divider" />
+      {/* 3 · The loudest drivers, on Teal; or 4 · the quiet result */}
+      {!r.otherType && !quiet && (
+        <section className="result-teal">
+          <div className="label label-light">{COPY.loudLabel}</div>
+          <div className="driver-cards">
+            {r.loud.map((d, i) => (
+              <DriverCard key={d.key} driver={d} first={i === 0} hswDrugs={r.hswDrugs} />
+            ))}
+          </div>
+          {r.profileLine && <p className="profile-line">{r.profileLine}</p>}
+          <p className="everyone">{COPY.everyone}</p>
+          <Wheel drivers={r.drivers} loud={r.loud.map((d) => d.key)} />
+          <Seal />
+        </section>
+      )}
 
-      {/* 8 — CTA */}
-      <CTA phenotype={phenotype} />
+      <section className="result-paper">
+        {quiet && (
+          <article className="frost">
+            <p className="body">{COPY.quiet}</p>
+          </article>
+        )}
+
+        {/* 5 · Your stage */}
+        {!r.otherType && r.stage && (
+          <div className="stage">
+            <div className="mine">
+              <span>MINE</span> · <span>STAGE {r.stage.scale.toUpperCase()} {r.stage.level === "none" ? "· NO LOSS YET" : r.stage.level}</span> ·{" "}
+              <span>DATE {today()}</span>
+            </div>
+            <p className="body">{COPY.stageNote}</p>
+            {r.stage.pastIII && <p className="body">{COPY.ceiling}</p>}
+          </div>
+        )}
+
+        {/* 6 · Your guide */}
+        <div className="guide-block">
+          <h2 className="subhead">{COPY.guideOnWay(email)}</h2>
+          <div className="frost">
+            <div className="label">{COPY.shortcutTitle}</div>
+            <ol className="steps">
+              <li>
+                <s>{COPY.step1}</s> {COPY.step1Done}
+              </li>
+              <li>{step2}</li>
+              <li>{COPY.step3}</li>
+            </ol>
+          </div>
+        </div>
+
+        {/* 7 · The offer (ruling 2A): the waitlist, no price. Not shown with no profile (the quiet result) or under 18. */}
+        {!r.otherType && !quiet && !r.under18 && (
+          <div className="offer">
+            <h2 className="subhead">{COPY.offerTitle}</h2>
+            <p className="body">{COPY.offerBody}</p>
+            <div className="frost">
+              <h3>{COPY.foundingTitle}</h3>
+              <p className="body">{COPY.foundingBody}</p>
+              {joined ? (
+                <div className="joined">
+                  <strong>{COPY.waitlistDoneTitle}</strong> {COPY.waitlistDoneBody}
+                </div>
+              ) : (
+                <>
+                  <button
+                    className="pill pill-ink"
+                    onClick={() => {
+                      joinWaitlist(email);
+                      trackEvent("waitlist_joined");
+                      setJoined(true);
+                    }}
+                  >
+                    {COPY.waitlistButton}
+                  </button>
+                  <p className="fine">{COPY.waitlistNote}</p>
+                </>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* 8 · From Solomon, hidden until the founder video exists */}
+        {FOUNDER_VIDEO_URL && (
+          <div className="video">
+            <div className="label">From Solomon · 4 minutes</div>
+            <video controls src={FOUNDER_VIDEO_URL} />
+          </div>
+        )}
+
+        <p className="footer-line">{COPY.footer}</p>
+      </section>
     </div>
   );
 }

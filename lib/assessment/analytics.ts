@@ -1,12 +1,13 @@
+// Funnel events to Vercel Web Analytics (the gtag shim in index.html).
+// Never an answer: only which screen was reached. The medicines screen is never recorded or sent anywhere.
 type EventName =
-  | "assessment_started"
-  | "question_answered"
+  | "selfcheck_started"
+  | "screen_answered"
   | "checkpoint_reached"
   | "email_submitted"
-  | "results_viewed"
-  | "cta_clicked_primary"
-  | "cta_clicked_secondary"
-  | "assessment_abandoned";
+  | "result_viewed"
+  | "waitlist_joined"
+  | "selfcheck_abandoned";
 
 type EventParams = Record<string, string | number | boolean>;
 

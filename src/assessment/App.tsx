@@ -1,7 +1,7 @@
-import React, { useState, useCallback, useEffect, useRef } from "react";
-import { Answers, Sex } from "../../lib/assessment/types";
-import { getQuestionsForSex, PART_NAMES } from "../../lib/assessment/questions";
-import { assignPhenotype } from "../../lib/assessment/phenotype";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Answer, Answers, Sex } from "../../lib/assessment/types";
+import { questionsFor } from "../../lib/assessment/questions";
+import { read } from "../../lib/assessment/profile";
 import { subscribeToKit } from "../../lib/assessment/kit";
 import { trackEvent } from "../../lib/assessment/analytics";
 import { Landing } from "./components/Landing";
@@ -9,7 +9,8 @@ import { ProgressBar } from "./components/ProgressBar";
 import { Question } from "./components/Question";
 import { Checkpoint } from "./components/Checkpoint";
 import { EmailGate } from "./components/EmailGate";
-import { CalculationAnimation } from "./components/CalculationAnimation";
+import { Counting } from "./components/Counting";
+import { Wordmark } from "./components/Marks";
 import { ResultsPage } from "./results/ResultsPage";
 
 type Screen =
@@ -17,194 +18,125 @@ type Screen =
   | { type: "question"; index: number }
   | { type: "checkpoint"; afterPart: 1 | 2 }
   | { type: "email" }
-  | { type: "calculating" }
-  | { type: "results" };
+  | { type: "counting" }
+  | { type: "result" };
 
 export function App() {
   const [screen, setScreen] = useState<Screen>({ type: "landing" });
   const [answers, setAnswers] = useState<Answers>({});
   const [email, setEmail] = useState("");
-  const [newsletterOptin, setNewsletterOptin] = useState(false);
-  const resultsTracked = useRef(false);
+  const resultTracked = useRef(false);
 
-  const sex = (answers["Q01_SEX"] as Sex) || "M";
-  const questions = getQuestionsForSex(sex);
+  const sex = answers["Q02_SEX"] as Sex | undefined;
+  const questions = useMemo(() => questionsFor(sex), [sex]);
 
   useEffect(() => {
-    if (screen.type === "results" && !resultsTracked.current) {
-      resultsTracked.current = true;
-      trackEvent("results_viewed");
+    window.scrollTo(0, 0);
+    if (screen.type === "result" && !resultTracked.current) {
+      resultTracked.current = true;
+      trackEvent("result_viewed");
     }
   }, [screen]);
 
   useEffect(() => {
-    const handleBeforeUnload = () => {
+    const onLeave = () => {
       if (screen.type === "question" || screen.type === "checkpoint" || screen.type === "email") {
-        trackEvent("assessment_abandoned", { last_screen: screen.type });
+        trackEvent("selfcheck_abandoned", { last_screen: screen.type });
       }
     };
-    window.addEventListener("beforeunload", handleBeforeUnload);
-    return () => window.removeEventListener("beforeunload", handleBeforeUnload);
+    window.addEventListener("beforeunload", onLeave);
+    return () => window.removeEventListener("beforeunload", onLeave);
   }, [screen]);
 
-  const setAnswer = useCallback(
-    (questionId: string, value: string | number) => {
-      setAnswers((prev) => ({ ...prev, [questionId]: value }));
-    },
-    []
-  );
+  const setAnswer = useCallback((id: string, value: Answer) => {
+    setAnswers((prev) => ({ ...prev, [id]: value }));
+  }, []);
 
-  const currentQuestion =
-    screen.type === "question" ? questions[screen.index] : null;
-
-  const advanceFromQuestion = useCallback(
+  const advance = useCallback(
     (index: number) => {
       const q = questions[index];
-      trackEvent("question_answered", { question_id: q.id, question_index: index });
-
-      if (q.part === 1 && index + 1 < questions.length && questions[index + 1].part === 2) {
-        setScreen({ type: "checkpoint", afterPart: 1 });
-        return;
-      }
-      if (q.part === 2 && index + 1 < questions.length && questions[index + 1].part === 3) {
-        setScreen({ type: "checkpoint", afterPart: 2 });
-        return;
-      }
-
-      // Check if this was the last non-email question
-      const nextIndex = index + 1;
-      if (nextIndex >= questions.length) {
-        setScreen({ type: "email" });
-        return;
-      }
-
-      const nextQ = questions[nextIndex];
-      if (nextQ.type === "email_input") {
-        setScreen({ type: "email" });
-        return;
-      }
-
-      setScreen({ type: "question", index: nextIndex });
+      trackEvent("screen_answered", { screen_id: q.id, screen_index: index });
+      const next = questions[index + 1];
+      if (!next) return setScreen({ type: "email" });
+      if (q.part !== next.part) return setScreen({ type: "checkpoint", afterPart: q.part as 1 | 2 });
+      setScreen({ type: "question", index: index + 1 });
     },
     [questions]
   );
 
-  const goBack = useCallback(() => {
-    if (screen.type === "question" && screen.index > 0) {
-      setScreen({ type: "question", index: screen.index - 1 });
-    } else if (screen.type === "question" && screen.index === 0) {
-      setScreen({ type: "landing" });
-    }
+  const back = useCallback(() => {
+    if (screen.type !== "question") return;
+    if (screen.index === 0) setScreen({ type: "landing" });
+    else setScreen({ type: "question", index: screen.index - 1 });
   }, [screen]);
 
-  const continueFromCheckpoint = useCallback(
+  const continueFrom = useCallback(
     (afterPart: 1 | 2) => {
       trackEvent("checkpoint_reached", { part_completed: afterPart });
-      const nextPart = (afterPart + 1) as 2 | 3;
-      const idx = questions.findIndex((q) => q.part === nextPart);
-      if (idx >= 0) {
-        setScreen({ type: "question", index: idx });
-      }
+      const idx = questions.findIndex((q) => q.part === afterPart + 1);
+      if (idx >= 0) setScreen({ type: "question", index: idx });
     },
     [questions]
   );
 
   const submitEmail = useCallback(
-    (emailValue: string, optin: boolean) => {
-      setEmail(emailValue);
-      setNewsletterOptin(optin);
-      const updatedAnswers = { ...answers, Q26_EMAIL: emailValue };
-      setAnswers(updatedAnswers);
-
-      const phenotype = assignPhenotype(updatedAnswers);
-      subscribeToKit(emailValue, phenotype, optin);
-      trackEvent("email_submitted", { newsletter_optin: optin });
-
-      setScreen({ type: "calculating" });
+    (value: string) => {
+      setEmail(value);
+      subscribeToKit(value, read(answers));
+      trackEvent("email_submitted");
+      setScreen({ type: "counting" });
     },
     [answers]
   );
 
-  const showResults = useCallback(() => {
-    setScreen({ type: "results" });
-  }, []);
-
-  // Compute progress info for the current question
-  const getProgressInfo = () => {
-    if (screen.type !== "question" || !currentQuestion) return null;
-
-    const part = currentQuestion.part as 1 | 2 | 3;
-    const partQuestions = questions.filter((q) => q.part === part && q.type !== "email_input");
-    const positionInPart = partQuestions.findIndex((q) => q.id === currentQuestion.id) + 1;
-
-    return {
-      part,
-      partName: PART_NAMES[part],
-      questionInPart: positionInPart,
-      totalInPart: partQuestions.length,
-    };
-  };
+  const current = screen.type === "question" ? questions[screen.index] : null;
+  const onSolar = screen.type === "landing";
 
   return (
-    <>
+    <div className={onSolar ? "surface surface-solar" : "surface surface-paper"}>
       <nav className="top-nav">
-        <a href="/" className="wordmark">
-          RE<span className="five">5</span>
+        <a href="/" className="nav-mark" aria-label="SŮNH">
+          <Wordmark white={onSolar} />
         </a>
+        {onSolar && <span className="nav-line">Hair, re-engineered.</span>}
       </nav>
 
-      <div className="assessment-shell">
+      {screen.type !== "result" && (
+      <main className="shell">
         {screen.type === "landing" && (
-          <Landing onStart={() => {
-            trackEvent("assessment_started");
-            setScreen({ type: "question", index: 0 });
-          }} />
-        )}
-
-        {screen.type === "question" && currentQuestion && (() => {
-          const progress = getProgressInfo()!;
-          return (
-            <>
-              <ProgressBar
-                part={progress.part}
-                partName={progress.partName}
-                questionInPart={progress.questionInPart}
-                totalInPart={progress.totalInPart}
-              />
-              <Question
-                key={currentQuestion.id}
-                question={currentQuestion}
-                currentAnswer={answers[currentQuestion.id]}
-                onAnswer={(value) => {
-                  setAnswer(currentQuestion.id, value);
-                }}
-                onContinue={() => advanceFromQuestion(screen.index)}
-                onBack={goBack}
-                canGoBack={screen.index > 0}
-              />
-            </>
-          );
-        })()}
-
-        {screen.type === "checkpoint" && (
-          <Checkpoint
-            afterPart={screen.afterPart}
-            onContinue={() => continueFromCheckpoint(screen.afterPart)}
+          <Landing
+            onStart={() => {
+              trackEvent("selfcheck_started");
+              setScreen({ type: "question", index: 0 });
+            }}
           />
         )}
 
-        {screen.type === "email" && (
-          <EmailGate onSubmit={submitEmail} />
+        {current && screen.type === "question" && (
+          <>
+            <ProgressBar questions={questions} current={current} />
+            <Question
+              key={current.id}
+              question={current}
+              answer={answers[current.id]}
+              onAnswer={(v) => setAnswer(current.id, v)}
+              onContinue={() => advance(screen.index)}
+              onBack={back}
+            />
+          </>
         )}
 
-        {screen.type === "calculating" && (
-          <CalculationAnimation onComplete={showResults} />
+        {screen.type === "checkpoint" && (
+          <Checkpoint afterPart={screen.afterPart} onContinue={() => continueFrom(screen.afterPart)} />
         )}
 
-        {screen.type === "results" && (
-          <ResultsPage answers={answers} />
-        )}
-      </div>
-    </>
+        {screen.type === "email" && <EmailGate onSubmit={submitEmail} />}
+
+        {screen.type === "counting" && <Counting onDone={() => setScreen({ type: "result" })} />}
+      </main>
+      )}
+
+      {screen.type === "result" && <ResultsPage reading={read(answers)} email={email} />}
+    </div>
   );
 }

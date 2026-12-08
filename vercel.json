@@ -3,5 +3,10 @@
   "trailingSlash": false,
   "buildCommand": "npm run build",
   "outputDirectory": ".",
-  "framework": null
+  "framework": null,
+  "redirects": [
+    { "source": "/", "destination": "/assessment", "permanent": false },
+    { "source": "/book", "destination": "/assessment", "permanent": false },
+    { "source": "/index", "destination": "/assessment", "permanent": false }
+  ]
 }

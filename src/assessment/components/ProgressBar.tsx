@@ -1,28 +1,19 @@
 import React from "react";
+import { Question } from "../../../lib/assessment/types";
+import { PART_NAMES } from "../../../lib/assessment/questions";
 
-interface ProgressBarProps {
-  part: 1 | 2 | 3;
-  partName: string;
-  questionInPart: number;
-  totalInPart: number;
-}
-
-export function ProgressBar({
-  part,
-  partName,
-  questionInPart,
-  totalInPart,
-}: ProgressBarProps) {
-  const pct = (questionInPart / totalInPart) * 100;
-
+export function ProgressBar({ questions, current }: { questions: Question[]; current: Question }) {
+  const inPart = questions.filter((q) => q.part === current.part);
+  const pos = inPart.findIndex((q) => q.id === current.id) + 1;
+  const pct = (pos / inPart.length) * 100;
   return (
-    <div className="progress-header">
+    <div className="progress">
       <div className="progress-meta">
-        <span className="progress-part">
-          Part {part} of 3 — {partName}
+        <span>
+          Part {current.part} of 3 · {PART_NAMES[current.part]}
         </span>
-        <span className="progress-count">
-          Question {questionInPart} of {totalInPart}
+        <span>
+          {pos} / {inPart.length}
         </span>
       </div>
       <div className="progress-track">

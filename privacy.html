@@ -3,286 +3,94 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Privacy Policy — RE5</title>
-
-<!-- Favicon (uses the 育 seal as browser tab icon) -->
-<link rel="icon" type="image/svg+xml" href="assets/seal.svg">
-<link rel="apple-touch-icon" href="assets/seal.svg">
-
-<!-- Open Graph (Facebook, LinkedIn, iMessage, Slack) -->
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://re5-website.vercel.app/privacy">
-<meta property="og:title" content="Privacy Policy — RE5">
-<meta property="og:description" content="How RE5 by Bald Research handles your information.">
-<meta property="og:image" content="https://re5-website.vercel.app/assets/book3.jpg">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:site_name" content="RE5 — Bald Research">
-
-<!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:url" content="https://re5-website.vercel.app/privacy">
-<meta name="twitter:title" content="Privacy Policy — RE5">
-<meta name="twitter:description" content="How RE5 by Bald Research handles your information.">
-<meta name="twitter:image" content="https://re5-website.vercel.app/assets/book3.jpg">
-
-<!-- Generic SEO -->
-<meta name="description" content="How RE5 by Bald Research handles your information.">
-<meta name="theme-color" content="#1A1A1A">
-
-<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<title>Privacy · SŮNH</title>
+<meta name="description" content="What the SŮNH self-check keeps, why, who handles it, and how to have it deleted.">
+<meta name="theme-color" content="#E4DDCB">
+<link rel="icon" type="image/svg+xml" href="/assets/site/favicon.svg">
+<!-- Source: Work/Phase1/Privacy-Page-Draft-v1.md, ruled 2026-11-04. Rebuild from that file, never edit the wording here alone.
+     Self-contained: fonts and the wordmark are served from this site, nothing loads from another one, no cookies. -->
 <style>
-  :root {
-    --paper: #FAFAF7;
-    --ink: #1A1A1A;
-    --saffron: #E8893D;
-    --celadon: #2F5F6B;
-    --stone: #8A8578;
-    --soft: #5C5852;
-    --border: #E0DDD5;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    background: var(--paper);
-    font-family: "Nunito Sans", sans-serif;
-    color: var(--ink);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: hidden;
-  }
+@font-face { font-family: "Outfit"; font-weight: 200 600; font-display: swap; src: url("/assets/site/fonts/outfit-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Outfit"; font-weight: 200 600; font-display: swap; src: url("/assets/site/fonts/outfit-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Bodoni Moda"; font-weight: 400 500; font-display: swap; src: url("/assets/site/fonts/bodoni-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+FEFF, U+FFFD; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-display: swap; src: url("/assets/site/fonts/jetbrains-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+FEFF, U+FFFD; }
 
-  .btn {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    letter-spacing: 0.08em;
-    font-weight: 500;
-    padding: 14px 28px;
-    border-radius: 8px;
-    border: none;
-    cursor: pointer;
-    text-decoration: none;
-    display: inline-block;
-    transition: all 0.2s;
-    text-transform: uppercase;
-  }
-  .btn-primary { color: var(--paper); background: var(--saffron); }
-  .btn-primary:hover { background: #D57A2F; transform: translateY(-1px); }
-
-  /* ====== TOP NAV ====== */
-  .top-nav {
-    position: sticky;
-    top: 0;
-    left: 0;
-    right: 0;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-    background: var(--paper);
-    border-bottom: 1px solid var(--border);
-    padding: 14px 5vw;
-  }
-  .nav-left { display: flex; align-items: center; gap: 12px; }
-  .wordmark {
-    font-family: "Nunito Sans", sans-serif;
-    font-weight: 800;
-    font-size: 22px;
-    letter-spacing: -1px;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .wordmark .five { color: var(--saffron); }
-  .nav-links { display: flex; align-items: center; gap: 24px; }
-  .nav-links a:not(.btn) {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px;
-    letter-spacing: 0.12em;
-    color: var(--stone);
-    text-decoration: none;
-    text-transform: uppercase;
-    transition: color 0.2s;
-  }
-  .nav-links a:not(.btn):hover { color: var(--ink); }
-  .nav-links .btn { padding: 10px 20px; font-size: 11px; }
-
-  /* ====== CONTENT ====== */
-  .content {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: clamp(48px, 6vw, 80px) 5vw;
-  }
-  .content-eyebrow {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 13px;
-    letter-spacing: 0.18em;
-    color: var(--saffron);
-    font-weight: 600;
-    text-transform: uppercase;
-    margin-bottom: 20px;
-  }
-  .content h1 {
-    font-size: clamp(31px, 4.4vw, 46px);
-    font-weight: 800;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    margin-bottom: 12px;
-  }
-  .content-date {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    color: var(--stone);
-    margin-bottom: 48px;
-  }
-  .content-body p {
-    font-size: 15px;
-    line-height: 1.75;
-    color: var(--soft);
-    margin-bottom: 20px;
-  }
-  .content-body h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--ink);
-    margin-top: 40px;
-    margin-bottom: 16px;
-  }
-  .content-body .signature {
-    margin-top: 48px;
-    padding-top: 24px;
-    border-top: 1px solid var(--border);
-    font-size: 14px;
-    color: var(--ink);
-    font-weight: 600;
-  }
-  .content-body .signature span {
-    display: block;
-    font-weight: 400;
-    color: var(--stone);
-    font-size: 13px;
-    margin-top: 4px;
-  }
-
-  /* ====== FOOTER ====== */
-  footer {
-    padding: 40px 48px;
-    max-width: 1280px;
-    margin: 0 auto;
-    border-top: 1px solid var(--border);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 24px;
-  }
-  .footer-wordmark {
-    font-family: "Nunito Sans", sans-serif;
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: -0.5px;
-  }
-  .footer-wordmark .five { color: var(--saffron); }
-  .footer-tagline {
-    font-style: italic; font-size: 13px; color: var(--stone); margin-left: 16px;
-  }
-  .footer-links { display: flex; gap: 24px; }
-  .footer-links a {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 11px; letter-spacing: 0.1em;
-    color: var(--stone); text-decoration: none; text-transform: uppercase;
-  }
-  .footer-links a:hover { color: var(--ink); }
-  .footer-copy {
-    font-family: "IBM Plex Mono", monospace;
-    font-size: 10px; letter-spacing: 0.15em; color: var(--stone);
-    width: 100%; text-align: center;
-    margin-top: 16px; padding-top: 16px;
-    border-top: 1px solid var(--border);
-    text-transform: uppercase;
-  }
-
-  @media (max-width: 640px) {
-    .nav-links a:not(.btn) { display: none; }
-    footer { flex-direction: column; text-align: center; gap: 16px; }
-  }
+:root { --ink: #040301; --paper: #e4ddcb; --milk: #fbf7ef; --soft: rgba(4, 3, 1, 0.68); --hair: rgba(4, 3, 1, 0.16); --m: max(20px, 4.2vw); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: "Outfit", system-ui, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.55; color: var(--ink); background: var(--paper); -webkit-font-smoothing: antialiased; }
+body::before { content: ""; position: fixed; inset: 0; pointer-events: none; opacity: 0.09; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+strong { font-weight: 400; }
+a { color: inherit; }
+nav { padding: 22px var(--m) 0; }
+nav a { display: inline-block; height: 30px; }
+nav img { height: 100%; width: auto; display: block; }
+main { position: relative; max-width: 680px; margin: 0 auto; padding: 40px var(--m) 40px; }
+h1 { font-family: "Bodoni Moda", Georgia, serif; font-weight: 400; font-size: clamp(44px, 11vw, 68px); line-height: 1; letter-spacing: -0.02em; margin-bottom: 14px; }
+.updated { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; letter-spacing: 0.07em; text-transform: uppercase; opacity: 0.72; margin-bottom: 36px; }
+h2 { font-weight: 300; font-size: 24px; line-height: 1.2; letter-spacing: -0.015em; margin: 34px 0 10px; }
+p { max-width: 38em; }
+p + p, p + ul, ul + p { margin-top: 12px; }
+ul { list-style: none; display: grid; gap: 6px; max-width: 38em; }
+ul li { padding-left: 18px; position: relative; }
+ul li::before { content: ""; position: absolute; left: 0; top: 0.78em; width: 7px; height: 1px; background: currentColor; }
+.frost { background: rgba(251, 247, 239, 0.62); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 8px 24px -18px rgba(4, 3, 1, 0.35); border-radius: 16px; padding: 18px 20px; margin-top: 14px; }
+footer { position: relative; max-width: 680px; margin: 0 auto; padding: 18px var(--m) 60px; font-size: 13.5px; color: var(--soft); }
+footer div { border-top: 1px solid var(--hair); padding-top: 18px; }
+footer a { margin-left: 10px; }
 </style>
 </head>
 <body>
+<nav><a href="/" aria-label="SŮNH"><img src="/assets/site/wordmark-ink.svg" alt="sůnh"></a></nav>
 
-<nav class="top-nav">
-  <div class="nav-left">
-    <a href="/" class="wordmark">RE<span class="five">5</span></a>
+<main>
+  <h1>Privacy</h1>
+  <p class="updated">Last updated 4 November 2026</p>
+
+  <h2>Who we are</h2>
+  <p>SŮNH is run by <strong>SUNH Wellness Limited</strong>. If you have a question about your information, or want any of it changed or deleted, email <a href="mailto:re5hair.system@gmail.com">re5hair.system@gmail.com</a>. A person reads it.</p>
+
+  <h2>What we keep, and when</h2>
+  <p><strong>While you take the self-check, nothing leaves your device.</strong> Your answers are counted on the page.</p>
+  <div class="frost">
+    <p><strong>When you enter your email to see your result,</strong> we keep:</p>
+    <ul>
+      <li>your email address</li>
+      <li>your 2 or 3 loudest drivers</li>
+      <li>your stage: early, mid or late on the scale you picked, or &ldquo;unsure&rdquo;</li>
+      <li>male or female</li>
+      <li>where you stand on the drugs</li>
+      <li>whether your answers pointed to a different type of hair loss</li>
+    </ul>
+    <p>That is all. We do not keep your age, your individual answers or the medicines you ticked. Those stay on the page and are gone when you close it.</p>
   </div>
-  <div class="nav-links">
-    <a href="/book">Book</a>
-    <a href="/masterclass">Masterclass</a>
-    <a href="/book" class="btn btn-primary">Get the Book — $1</a>
-  </div>
-</nav>
+  <p><strong>When you join the waitlist,</strong> we add a note that you joined.</p>
+  <p><strong>When you visit,</strong> Vercel Web Analytics counts the visit: the page, which screen of the self-check you reached, where you came from, your rough location, and your device and browser. It uses no cookies and cannot tell who you are: a visit is counted from a tag made from the request, and the tag is deleted after 24 hours.</p>
 
-<main class="content">
-  <div class="content-eyebrow">Privacy Policy</div>
-  <h1>Privacy Policy</h1>
-  <div class="content-date">Last updated: November 2025</div>
+  <h2>Why we keep it</h2>
+  <p>To send you the guide and a short series of emails, 1 per driver, pointed at the drivers you came out with. Your result is about your hair, which can count as health information, so we keep it only because you agreed to it: the line under the button says what is kept. You can take that back at any time.</p>
+  <p>The visit counts tell us where people stop on the self-check, so we can fix that screen.</p>
 
-  <div class="content-body">
-    <p>Bald Research operates the RE5 brand and the website at re5-website.vercel.app (hereafter "the site"). This privacy policy explains what information we collect, how we use it, and your rights.</p>
+  <h2>Who handles it</h2>
+  <ul>
+    <li><strong>Kit</strong> (kit.com) holds the email list and sends the emails. Kit is a US company and keeps the list on servers in the United States, under its own data processing terms.</li>
+    <li><strong>Vercel</strong> hosts this site and counts the visits.</li>
+  </ul>
+  <p>Nobody else. We never sell or rent your information. No ads track you here, and this site sets no cookies.</p>
 
-    <h2>1. Information We Collect</h2>
-    <p><strong>Email addresses</strong> — when you subscribe to receive the 8 Drivers Checklist or any other lead magnet, your email address is collected and stored in our email service provider (Kit / ConvertKit).</p>
-    <p><strong>Purchase information</strong> — when you buy a digital product through the site, your transaction is processed by Payhip and either Stripe or PayPal. We receive notification of the purchase including your email address. We do not store payment card details — these are handled by the payment processors.</p>
-    <p><strong>Browser information</strong> — basic anonymized analytics may be collected (page views, country, referrer) to help us understand which content is useful. We do not use cookies for tracking or advertising.</p>
+  <h2>How long we keep it</h2>
+  <p>Until you unsubscribe or ask us to delete it. Every email has a 1-click unsubscribe link, and it works at once. To delete everything we hold, email <a href="mailto:re5hair.system@gmail.com">re5hair.system@gmail.com</a>. It is gone within 30 days.</p>
 
-    <h2>2. How We Use Information</h2>
-    <p>We use your email address to deliver the lead magnet you subscribed to, to send the welcome email sequence about the RE5 framework, and occasionally to share educational content or product updates. You can unsubscribe at any time using the link at the bottom of any email.</p>
-    <p>Purchase information is used to deliver your purchased products and to provide customer support if you contact us about an order.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see what we hold, correct it, take a copy, delete it, or stop us using it. Email <a href="mailto:re5hair.system@gmail.com">re5hair.system@gmail.com</a> and we answer within 30 days. If you think we have got something wrong, you can also complain to the data protection authority where you live.</p>
 
-    <h2>3. Sharing of Information</h2>
-    <p>We do not sell, rent, or trade your information to third parties.</p>
-    <p>We share information only with the service providers necessary to operate the site:<br>
-    — Kit (ConvertKit) for email delivery<br>
-    — Payhip for digital product fulfillment<br>
-    — Stripe and PayPal for payment processing<br>
-    — Vercel for hosting</p>
-    <p>Each service has its own privacy policy that governs how they handle your data.</p>
+  <h2>Age</h2>
+  <p>The self-check is for people aged 16 and over.</p>
 
-    <h2>4. Your Rights</h2>
-    <p>You have the right to:<br>
-    — Access the information we hold about you<br>
-    — Correct inaccurate information<br>
-    — Request deletion of your information<br>
-    — Unsubscribe from email at any time</p>
-    <p>To exercise any of these rights, email [your-contact-email-here].</p>
-
-    <h2>5. Data Retention</h2>
-    <p>We retain email subscriber information until you unsubscribe and request deletion. Purchase records are retained for tax and legal compliance reasons (typically 7 years in most jurisdictions).</p>
-
-    <h2>6. Changes to This Policy</h2>
-    <p>We may update this privacy policy. Significant changes will be communicated via email. The "Last updated" date at the top reflects the most recent revision.</p>
-
-    <h2>7. Contact</h2>
-    <p>For privacy questions, email [your-contact-email-here].</p>
-
-    <div class="signature">
-      — Solomon
-      <span>Founder, RE5</span>
-    </div>
-  </div>
+  <h2>Changes</h2>
+  <p>The date at the top shows the last change. If a change affects what we keep, we email you before it takes effect.</p>
 </main>
 
-<footer>
-  <div style="display:flex;align-items:center;flex-wrap:wrap;">
-    <div class="footer-wordmark">RE<span class="five">5</span></div>
-    <div class="footer-tagline">Less noise. More follicles.</div>
-  </div>
-  <div class="footer-links">
-    <a href="/privacy">Privacy</a>
-    <a href="/terms">Terms</a>
-    <a href="mailto:hello@re5.com">Contact</a>
-    <a href="/masterclass">Masterclass</a>
-  </div>
-  <div class="footer-copy">Published by Bald Research · © 2026 · RE5</div>
-</footer>
-
+<footer><div>© 2026 SUNH Wellness Limited<a href="/privacy">Privacy</a><a href="/terms">Terms</a></div></footer>
 </body>
 </html>

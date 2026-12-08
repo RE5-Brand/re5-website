@@ -1,142 +1,95 @@
+// The driver self-check (rewrite 2026-11-04, rulings in Work/Phase1/Self-Check-Rewrite-Plan-v1.md).
+// The questions are chapter 9 of The Hair Loss Kickstart Guide v1.8, counted the way the paper list is counted.
+
 export type Sex = "M" | "F";
 
-export type QuestionType =
-  | "single_select"
-  | "numeric_input"
-  | "image_select"
-  | "email_input";
-
+/** The 8 drivers, in the guide's ch 7 order, with the guide's names. */
 export type DriverKey =
   | "hormonal"
   | "inflammatory"
   | "oxidative"
   | "vascular"
   | "nutritional"
-  | "fibrosis"
+  | "structural"
   | "growth_signalling"
-  | "microenvironment";
+  | "scalp_surface";
 
-export type FlagKey =
-  | "stress_telogen"
-  | "autoimmune"
-  | "existing_pharma"
-  | "acute_trigger";
-
-export type SeverityLabel =
-  | "Minimal"
-  | "Mild"
-  | "Moderate"
-  | "Elevated"
-  | "Critical";
-
-export type Stage = "Early" | "Mid" | "Late";
-
-export type ScoreBand =
-  | "Minimal Pressure"
-  | "Mild Pressure"
-  | "Moderate Pressure"
-  | "High Pressure"
-  | "Severe Pressure";
-
-export interface DriverScoring {
-  [key: string]: number; // driver key or "stage" → point value
+/** A chapter 9 statement an option ticks, e.g. { driver: "oxidative", line: "O2" }. */
+export interface Tick {
+  driver: DriverKey;
+  line: string;
 }
 
 export interface Option {
   id: string;
   text: string;
-  scoring: DriverScoring;
-  flags?: FlagKey[];
+  /** Stage caption under a scale option (the photo slot sits above it). */
+  caption?: string;
+  ticks?: Tick[];
+  /** A "None of these" option clears the others on a tick screen. */
+  none?: boolean;
 }
 
-export interface NumericScoringRule {
-  type: "range";
-  target: string; // driver key or "stage"
-  ranges: { min: number; max: number; value: number }[];
-}
-
-export interface BranchingRule {
-  field: "sex";
-  value: Sex;
-}
+export type QuestionKind = "number" | "single" | "multi";
 
 export interface Question {
   id: string;
   part: 1 | 2 | 3;
-  position: number;
-  type: QuestionType;
-  questionText: string;
+  kind: QuestionKind;
+  prompt: string;
+  helper?: string;
   options?: Option[];
-  numericScoring?: NumericScoringRule[];
-  validation?: { min: number; max: number; integer: boolean };
-  branching?: BranchingRule;
+  /** Shown only to one sex (the scale screen). */
+  onlyFor?: Sex;
+  /** Scale screens show a photo slot per option. */
+  photos?: boolean;
+  validation?: { min: number; max: number };
 }
 
-export interface DriverScores {
-  hormonal: number;
-  inflammatory: number;
-  oxidative: number;
-  vascular: number;
-  nutritional: number;
-  fibrosis: number;
-  growth_signalling: number;
-  microenvironment: number;
-}
-
-export interface ScoringResult {
-  drivers: DriverScores;
-  stageScore: number;
-  headlineScore: number;
-  flags: Set<FlagKey>;
-}
-
-export type PatternName =
-  | "Androgen-Dominant"
-  | "Inflammation-Led"
-  | "Oxidative-Stressed"
-  | "Vascular-Compromised"
-  | "Nutritionally-Depleted"
-  | "Fibrosis-Established"
-  | "Regeneration-Compromised"
-  | "Scalp-Disrupted"
-  | "Multi-Driver Cascade";
-
-export type OverlayName =
-  | "Hormonal"
-  | "Inflammation"
-  | "Oxidative"
-  | "Vascular"
-  | "Nutritional"
-  | "Fibrosis"
-  | "Regenerative"
-  | "Microenvironment";
-
-export type SpecialCase =
-  | "autoimmune"
-  | "stress_telogen"
-  | "low_pressure"
-  | null;
-
-export type VariantName =
-  | "Men's Natural"
-  | "Men's Hybrid"
-  | "Men's Pharma"
-  | "Men's Pharma — Optimisation Track"
-  | "Women's Natural"
-  | "Women's Hybrid"
-  | "Women's Pharma"
-  | "Women's Pharma — Optimisation Track";
-
-export interface PhenotypeResult {
-  phenotype: string;
-  stage: Stage | null;
-  primaryDriver: DriverKey | null;
-  secondaryDriver: DriverKey | null;
-  specialCase: SpecialCase;
-  variant: VariantName | null;
-  score: number;
-}
+/** number for age, string for a single choice, string[] for a tick screen. */
+export type Answer = number | string | string[];
 
 export interface Answers {
-  [questionId: string]: string | number;
+  [questionId: string]: Answer;
+}
+
+export type ScreenKey = "scar" | "patch" | "pull" | "shed";
+
+export type StageBand = "early" | "mid" | "late";
+
+export interface StageRead {
+  scale: "Norwood" | "Ludwig";
+  /** "I" … "VII", or "none" for Ludwig no loss yet. */
+  level: string;
+  band: StageBand;
+  /** Norwood IV and up: the ch 6 ceiling line prints. */
+  pastIII: boolean;
+}
+
+export interface DriverRead {
+  key: DriverKey;
+  ticked: number;
+  total: number;
+}
+
+export interface Reading {
+  sex: Sex;
+  age: number;
+  /** Every driver with its count, in the guide's ch 7 order. */
+  drivers: DriverRead[];
+  /** The loudest: 2 or more ticks, top 2, or 3 on a tie. Empty is the quiet result. */
+  loud: DriverRead[];
+  /** Other types this guide is not for. When any fires, no drivers show. */
+  screens: ScreenKey[];
+  otherType: boolean;
+  /** "Slowly at first, then a sudden shed": drivers show with the overlap line. */
+  shedOnPattern: boolean;
+  under18: boolean;
+  testosterone: boolean;
+  booster: boolean;
+  /** Finasteride, dutasteride or spironolactone, by name, for the He Shou Wu line. */
+  hswDrugs: string[];
+  stage: StageRead | null;
+  route: string | null;
+  profileLine: string | null;
 }

@@ -1,50 +1,38 @@
 import React from "react";
+import { GUIDE } from "../../../lib/assessment/copy";
 
-interface CheckpointProps {
-  afterPart: 1 | 2;
-  onContinue: () => void;
-}
-
-const CHECKPOINT_DATA = {
+// Batch 3 §3–4, as ruled 2026-11-04.
+const CHECKPOINTS = {
   1: {
-    summary:
-      "We now have your stage, your family pattern, and what's actually happening in the mirror. The heaviest detection from here is lifestyle and body inputs.",
-    nextPart: 2 as const,
-    nextName: "Your Lifestyle & Body",
-    nextTime: "about 2 minutes",
-    nextDesc:
-      "The daily inputs driving your follicles: sleep, diet, stress, scalp symptoms, and hormonal signals only your body knows about.",
+    done: "Part 1 done.",
+    summary: "You’ve marked your stage and ruled the other types in or out.",
+    next: "Next · Tick what’s true.",
+    body:
+      `6 screens, about 2 minutes. These are the statements from chapter ${GUIDE.ch.find} of the guide. Tick every one that’s true for you. “None of these” is a fine answer.`,
   },
   2: {
-    summary:
-      "We've mapped your inflammatory, oxidative, hormonal, and scalp-environment drivers — the daily inputs shaping your follicle health.",
-    nextPart: 3 as const,
-    nextName: "Your Approach",
-    nextTime: "about 1 minute, almost done",
-    nextDesc:
-      "A few final questions about your circulation, structure, and what kind of solution actually fits you.",
+    done: "Part 2 done.",
+    summary: "Your drivers are counted.",
+    next: "Last · What you take.",
+    body:
+      "2 screens, under a minute. What you take now changes what your result can safely tell you. It stays on this page and is never stored.",
   },
 };
 
-export function Checkpoint({ afterPart, onContinue }: CheckpointProps) {
-  const data = CHECKPOINT_DATA[afterPart];
-
+export function Checkpoint({ afterPart, onContinue }: { afterPart: 1 | 2; onContinue: () => void }) {
+  const c = CHECKPOINTS[afterPart];
   return (
-    <div className="checkpoint">
-      <div className="checkpoint-check">
-        ✓ Part {afterPart} complete.
+    <section className="checkpoint">
+      <p className="checkpoint-done">
+        <span className="check" aria-hidden="true">✓</span> <strong>{c.done}</strong> {c.summary}
+      </p>
+      <div className="frost">
+        <h2 className="question-title">{c.next}</h2>
+        <p className="body">{c.body}</p>
       </div>
-      <p className="checkpoint-summary">{data.summary}</p>
-
-      <div className="checkpoint-next-label">
-        Coming up — Part {data.nextPart}: {data.nextName}
-      </div>
-      <div className="checkpoint-next-title">({data.nextTime})</div>
-      <p className="checkpoint-next-desc">{data.nextDesc}</p>
-
-      <button className="btn btn-primary" onClick={onContinue}>
-        Continue →
+      <button className="pill pill-ink" onClick={onContinue}>
+        Continue
       </button>
-    </div>
+    </section>
   );
 }
