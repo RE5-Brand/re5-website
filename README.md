@@ -13,8 +13,10 @@ The driver self-check lives at `/assessment`, and `/` redirects to it (vercel.js
 Each is self-contained: fonts, marks and the field come from `assets/site/`, nothing loads from another site, no cookies.
 Preview them with `npm run preview:site` (http://localhost:5180/waitlist.html).
 
-`waitlist.html` is where the waitlist link in the emails lands. Its wording is the result page's own, word for word, from
-`lib/assessment/copy.ts`. Change it there first.
+`waitlist.html` is the Masterclass waitlist page, two states on one address. `/waitlist` shows the email box, for anyone
+who arrives cold. `/waitlist?joined` shows "You're on the list", and is where the waitlist link in the emails lands. The
+form posts to the same Kit form as the self-check, and never from localhost. The headline is the thesis line; the rest of
+the wording is the result page's own, from `lib/assessment/copy.ts`. Change it there first.
 
 ## Deploy
 
