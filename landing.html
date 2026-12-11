@@ -1,0 +1,1021 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Stop guessing, start growing · SŮNH</title>
+<meta name="description" content="8 drivers. 5 phases. 1 system. RE5, the hair growth system by SŮNH.">
+<meta name="theme-color" content="#FBF7EF">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/assets/site/favicon.svg">
+<!-- SŮNH landing page. Draft: noindex, and the email forms are not connected yet.
+     ?still shows every reveal at once. ?type=light sets the statements in the light weight throughout. -->
+<script>document.documentElement.className = "js" + (/[?&]still\b/.test(location.search) ? " still" : "") + (/[?&]type=light\b/.test(location.search) ? " light" : "");</script>
+<style>
+@font-face { font-family: "Outfit"; font-weight: 200 600; font-display: swap; src: url("/assets/site/fonts/outfit-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Outfit"; font-weight: 200 600; font-display: swap; src: url("/assets/site/fonts/outfit-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 400 500; font-display: swap; src: url("/assets/site/fonts/jetbrains-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+FEFF, U+FFFD; }
+
+:root {
+  --ink: #040301; --paper: #e4ddcb; --linen: #f3ede4; --milk: #fbf7ef; --stone: #cbbfac;
+  --soft: rgba(4, 3, 1, 0.66); --faint: rgba(4, 3, 1, 0.5); --hair: rgba(4, 3, 1, 0.14);
+  --sun: #f75d0a; --amber: #ff9e4a; --noon: #ffe2b0;
+  --m: max(20px, 4.2vw); --w: 1200px; --stw: 600; --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.light { --stw: 300; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--linen); scroll-behavior: smooth; }
+body { position: relative; font-family: "Outfit", system-ui, sans-serif; font-weight: 300; font-size: 17px; line-height: 1.5; color: var(--ink); background: var(--linen); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+/* Version 1's ground: milk falling to linen, one warm corner */
+main { position: relative; z-index: 1;
+  background: radial-gradient(60% 520px at 100% 0%, rgba(242, 122, 74, 0.16), transparent 66%), linear-gradient(180deg, var(--milk) 0, #f7f2e9 900px, var(--linen) 100%); }
+footer { position: relative; z-index: 1; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+[hidden] { display: none !important; }
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; font-size: 11.5px; letter-spacing: 0.07em; text-transform: uppercase; }
+.in { position: relative; max-width: var(--w); margin: 0 auto; padding-left: var(--m); padding-right: var(--m); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+section { scroll-margin-top: 20px; }
+
+#dust { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.grain { position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.1; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='150' height='150'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"); }
+.still .grain { position: absolute; }
+
+/* ---------- type: the statement (caps, a light line with a bold one) and the title (sentence case, light) ---------- */
+.st { font-weight: var(--stw); text-transform: uppercase; letter-spacing: -0.028em; line-height: 0.9; font-size: clamp(40px, 11vw, 132px); }
+.ln { display: block; overflow: hidden; padding: 0.07em 0 0.03em; margin-top: -0.07em; }
+.ln > i { display: inline-block; font-style: normal; white-space: nowrap; will-change: transform; }
+.ln.lt { font-weight: 300; letter-spacing: -0.034em; }
+.ttl { font-weight: 300; font-size: clamp(32px, 5vw, 62px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.ttl.xl { font-size: clamp(50px, 13vw, 120px); line-height: 0.98; letter-spacing: -0.045em; }
+.ttl .ln { padding: 0.04em 0 0.24em; margin: 0 0 -0.2em; }
+.js .ln > i { transform: translateY(118%); transition: transform 1s var(--ease); }
+.js .on .ln > i, .js .ln.on > i { transform: none; }
+.js .on .ln:nth-child(2) > i { transition-delay: 0.09s; } .js .on .ln:nth-child(3) > i { transition-delay: 0.18s; } .js .on .ln:nth-child(4) > i { transition-delay: 0.27s; }
+.js .rv { opacity: 0; transform: translateY(28px); transition: opacity 0.9s ease, transform 1s var(--ease); }
+.js .rv.on { opacity: 1; transform: none; }
+.js .rv.d1 { transition-delay: 0.12s; } .js .rv.d2 { transition-delay: 0.24s; }
+.still .ln > i, .still .rv, .still .stag > * { transform: none !important; opacity: 1 !important; transition: none !important; }
+.still * { animation: none !important; }
+/* a list whose rows come out one after another */
+.js .stag > * { opacity: 0; transform: translateY(18px); transition: opacity 0.7s ease, transform 0.8s var(--ease); }
+.js .stag.on > * { opacity: 1; transform: none; }
+.js .stag.on > :nth-child(2) { transition-delay: 0.07s; } .js .stag.on > :nth-child(3) { transition-delay: 0.14s; } .js .stag.on > :nth-child(4) { transition-delay: 0.21s; }
+.js .stag.on > :nth-child(5) { transition-delay: 0.28s; } .js .stag.on > :nth-child(6) { transition-delay: 0.35s; } .js .stag.on > :nth-child(7) { transition-delay: 0.42s; } .js .stag.on > :nth-child(8) { transition-delay: 0.49s; }
+
+.k { color: var(--faint); margin-bottom: 18px; display: flex; align-items: center; gap: 12px; }
+.k::before { content: ""; width: 28px; height: 1px; background: var(--sun); }
+.lede { font-size: clamp(17px, 1.9vw, 21px); line-height: 1.42; color: var(--soft); max-width: 30em; text-wrap: pretty; }
+.sec { padding-top: clamp(84px, 10vw, 136px); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 52px; padding: 0 26px; border: 0; border-radius: 999px; cursor: pointer;
+  font: inherit; font-weight: 400; font-size: 16.5px; letter-spacing: -0.005em; text-decoration: none; white-space: nowrap; transition: transform 0.14s ease, box-shadow 0.2s ease; }
+.btn:active { transform: scale(0.98); }
+.btn.sun { color: var(--ink); background: linear-gradient(120deg, #ffc98a 0%, var(--amber) 42%, var(--sun) 100%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35), 0 12px 26px -14px rgba(247, 93, 10, 0.75); }
+.btn.ink { color: var(--milk); background: var(--ink); }
+.btn .arr { font-family: "JetBrains Mono", monospace; font-size: 14px; }
+@media (hover: hover) { .btn:hover { transform: translateY(-1px); } .btn.sun:hover { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 16px 30px -12px rgba(247, 93, 10, 0.9); } }
+
+.capture { display: flex; gap: 6px; padding: 6px; border-radius: 999px; width: 100%; max-width: 480px;
+  background: rgba(251, 247, 239, 0.94); box-shadow: inset 0 0 0 1px rgba(4, 3, 1, 0.16), 0 18px 34px -26px rgba(4, 3, 1, 0.55); }
+.capture input { flex: 1; min-width: 0; height: 50px; padding: 0 8px 0 18px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 16.5px; color: var(--ink); }
+.capture input::placeholder { color: var(--faint); }
+.capture .btn { min-height: 50px; padding: 0 20px; font-size: 15.5px; }
+.capture:focus-within, .capture.miss { box-shadow: inset 0 0 0 1.5px var(--ink), 0 18px 34px -26px rgba(4, 3, 1, 0.55); }
+.micro { margin-top: 10px; font-size: 12.5px; line-height: 1.45; color: var(--faint); }
+.done { font-size: 18px; line-height: 1.4; max-width: 24em; }
+@media (max-width: 359px) { .capture { flex-direction: column; border-radius: 26px; } }
+
+/* ---------- chrome ---------- */
+.bar { position: fixed; left: 0; top: 0; right: 0; height: 2px; z-index: 70; transform-origin: 0 50%; transform: scaleX(var(--pg, 0)); background: linear-gradient(90deg, var(--amber), var(--sun)); }
+.rail { display: none; position: fixed; right: 26px; top: 50%; transform: translateY(-50%); z-index: 40; flex-direction: column; gap: 18px; align-items: flex-end; }
+.rail a { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--faint); }
+.rail span { font-size: 10px; opacity: 0; transform: translateX(6px); transition: opacity 0.3s, transform 0.3s; }
+.rail i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(4, 3, 1, 0.45); transition: all 0.3s; }
+.rail a.on { color: var(--ink); } .rail a.on span, .rail a:hover span { opacity: 1; transform: none; }
+.rail a.on i { background: var(--sun); box-shadow: 0 0 0 5px rgba(247, 93, 10, 0.16); }
+.float { position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 45; transform: translate(-50%, 140%); transition: transform 0.5s var(--ease); min-height: 48px; font-size: 15.5px; }
+.float.on { transform: translate(-50%, 0); }
+.btn.sun.float { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 16px 30px -12px rgba(247, 93, 10, 0.85), 0 2px 8px rgba(4, 3, 1, 0.12); }
+.still .float, .still .bar { display: none; }
+
+nav { display: flex; align-items: flex-end; gap: 14px; padding-top: 22px; }
+nav .mark { display: block; height: 30px; }
+nav .mark img { height: 100%; width: auto; }
+nav .line { font-size: 14px; letter-spacing: -0.01em; padding-bottom: 2px; opacity: 0.9; }
+nav .links { margin-left: auto; display: none; align-items: center; gap: 28px; font-size: 14.5px; }
+nav .links a { text-decoration: none; opacity: 0.78; }
+nav .links a.btn { opacity: 1; min-height: 38px; padding: 0 18px; font-size: 14.5px; }
+
+/* ---------- 1 · hero: a full head of hair, facing the sun ---------- */
+.hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; overflow: hidden; }
+.hero > header { width: 100%; z-index: 4; }
+.fig { position: absolute; inset: 0; pointer-events: none; transform: translate3d(0, calc(var(--sy, 0) * 0.1px), 0); }
+.cut { position: absolute; left: 50%; top: var(--cut-top, 62px); height: var(--cut-h, 62svh); aspect-ratio: 1252 / 1198; transform: translateX(-53.5%); }
+.disc, .glow, .ring { position: absolute; left: 53.5%; top: 32%; width: var(--disc-d, 72%); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); }
+.disc { background: radial-gradient(circle at 46% 24%, #ffedca 0, #ffc680 24%, #ff9e4a 50%, #f75d0a 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45), 0 50px 90px -50px rgba(247, 93, 10, 0.65); }
+.glow { width: calc(var(--disc-d, 72%) * 1.7); background: radial-gradient(closest-side, rgba(247, 93, 10, 0.28) 0, rgba(255, 158, 74, 0.18) 52%, rgba(255, 158, 74, 0) 74%); animation: breathe 7s ease-in-out infinite; }
+.ring { width: calc(var(--disc-d, 72%) * 1.36); border: 1px dashed rgba(4, 3, 1, 0.2); animation: spin 160s linear infinite; }
+.cut img { position: relative; width: 100%; height: 100%;
+  -webkit-mask-image: linear-gradient(#000 54%, transparent 79%); mask-image: linear-gradient(#000 54%, transparent 79%); }
+/* The 3 jobs, pinned where they work */
+.pin { position: absolute; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%; display: grid; place-items: center;
+  font: 500 10.5px/1 "JetBrains Mono", monospace; color: #fff; background: rgba(255, 255, 255, 0.14); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); transition: background 0.5s, box-shadow 0.5s, transform 0.5s var(--ease); }
+.pin::after { content: ""; position: absolute; inset: -8px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.7); opacity: 0; }
+.pin.on { background: var(--sun); color: var(--ink); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.95), 0 0 0 6px rgba(247, 93, 10, 0.28); transform: scale(1.12); }
+.pin.on::after { animation: ping 1.8s ease-out; }
+@keyframes ping { 0% { opacity: 0.9; transform: scale(0.7); } 100% { opacity: 0; transform: scale(1.9); } }
+@keyframes breathe { 0%, 100% { opacity: 0.8; transform: translate(-50%, -50%) scale(1); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); } }
+@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+@keyframes rise { from { opacity: 0; transform: translate(-50%, -34%) scale(0.86); } }
+@keyframes up { from { opacity: 0; transform: translateY(30px); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.4); } }
+.js .disc { animation: rise 1.5s var(--ease) both; }
+.js .cut img { animation: up 1.3s 0.1s var(--ease) both; }
+.js .pin { animation: pop 0.6s 0.9s var(--ease) both; } .js .pin:nth-of-type(2) { animation-delay: 1.05s; } .js .pin:nth-of-type(3) { animation-delay: 1.2s; }
+.hero-copy { position: relative; width: 100%; margin-top: auto; padding-bottom: clamp(18px, 3.4vh, 36px); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.hero-copy .tagline { display: none; }
+.legend { list-style: none; display: flex; justify-content: center; gap: 16px; margin-bottom: 14px; font-size: 8.5px; color: var(--soft); }
+.legend li { display: flex; flex-direction: column; align-items: center; gap: 6px; transition: color 0.5s; }
+.legend b { width: 18px; height: 18px; border-radius: 50%; display: grid; place-items: center; font-weight: 500; font-size: 9px; letter-spacing: 0; box-shadow: inset 0 0 0 1px rgba(4, 3, 1, 0.4); transition: background 0.5s, box-shadow 0.5s; }
+.legend li.on { color: var(--ink); } .legend li.on b { background: var(--sun); box-shadow: 0 0 0 4px rgba(247, 93, 10, 0.18); }
+h1.st { font-size: 10.2vw; max-width: 100%; }
+.act { width: 100%; display: flex; flex-direction: column; align-items: center; }
+.hero .lede { margin-top: 12px; font-size: clamp(16px, 1.7vw, 19px); max-width: 26em; color: rgba(4, 3, 1, 0.74); }
+.cap { width: 100%; max-width: 480px; margin-top: 14px; }
+.cue { display: none; position: absolute; left: var(--m); bottom: 34px; color: var(--faint); align-items: center; gap: 12px; }
+.cue::after { content: ""; width: 1px; height: 44px; background: linear-gradient(var(--sun), transparent); animation: drop 2.2s ease-in-out infinite; transform-origin: 50% 0; }
+@keyframes drop { 0% { transform: scaleY(0); } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+
+/* ---------- 2 · the 8 drivers: the statement on 1 Solar slab, then the list ---------- */
+.band { position: relative; margin: clamp(64px, 10vw, 130px) clamp(8px, 1.4vw, 20px) 0; border-radius: clamp(24px, 3.4vw, 44px); min-height: 78vh; min-height: 78svh; display: flex; align-items: flex-end; overflow: hidden;
+  padding: 60px 0 clamp(34px, 6vw, 80px); background: radial-gradient(120% 100% at 86% 0%, #ffe3b2 0, #ffbd6e 26%, #fb8b36 56%, #f75d0a 100%); box-shadow: 0 50px 90px -60px rgba(247, 93, 10, 0.8); }
+.big8 { position: absolute; right: -1%; top: 46%; font-weight: 200; font-size: min(104svh, 124vw); line-height: 0.7; letter-spacing: -0.05em; color: rgba(255, 255, 255, 0.3);
+  transform: translate3d(0, calc(-50% - (var(--p, 0.5) - 0.5) * 22%), 0); pointer-events: none; }
+.band .in { width: 100%; }
+.band .k { color: rgba(4, 3, 1, 0.7); } .band .k::before { background: var(--ink); }
+.drivers { list-style: none; margin-top: clamp(30px, 4.4vw, 60px); display: grid; grid-template-columns: minmax(0, 1fr); border-top: 1px solid var(--hair); }
+.drivers li { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: baseline; padding: 15px 0 16px; border-bottom: 1px solid var(--hair); }
+.drivers .no { color: var(--sun); font-weight: 500; }
+.drivers h3 { display: flex; align-items: center; gap: 10px; font-weight: 400; font-size: clamp(23px, 2.5vw, 31px); line-height: 1.1; letter-spacing: -0.024em; }
+.drivers p { grid-column: 2; margin-top: 4px; font-size: 15.5px; line-height: 1.4; color: var(--soft); max-width: 30em; }
+.dot { flex: none; width: 9px; height: 9px; border-radius: 50%; background: radial-gradient(circle at 40% 36%, #ffd9a0 0, #ff9e4a 45%, #f75d0a 100%); box-shadow: 0 0 0 4px rgba(247, 93, 10, 0.14); }
+.note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding-top: 14px; color: var(--faint); }
+.note span { display: flex; align-items: center; gap: 10px; }
+
+/* ---------- 2b · the follicle: his render pinned, the view travels down it as the page scrolls, 1 job at each stop ---------- */
+.fl-sec { position: relative; margin-top: clamp(40px, 6vw, 90px); background: linear-gradient(180deg, rgba(251, 247, 239, 0), var(--milk) 160px, var(--milk) calc(100% - 160px), rgba(251, 247, 239, 0)); }
+.fl { position: relative; max-width: var(--w); margin: 0 auto; }
+.fl-stage { position: sticky; top: 0; height: 44svh; overflow: hidden; z-index: 2; background: var(--milk); }
+.fl-stage::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 28px; background: linear-gradient(rgba(251, 247, 239, 0), var(--milk)); z-index: 2; }
+.fl-cam { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.fl-cam img { width: 100%; height: 100%; max-width: none; object-fit: contain;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 9%, #000 91%, transparent 100%), linear-gradient(180deg, transparent 0, #000 8%, #000 90%, transparent 100%);
+  mask-composite: intersect; }
+/* the papilla wakes: the same sun, brighter, never a second one */
+.fl-glow { position: absolute; left: 50.3%; top: 80.6%; width: 7%; aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; mix-blend-mode: screen; pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 241, 207, 0.95) 0, rgba(255, 180, 94, 0.6) 30%, rgba(247, 93, 10, 0) 68%); animation: fl-breathe 3.2s ease-in-out infinite; }
+@keyframes fl-breathe { 50% { transform: translate(-50%, -50%) scale(1.22); } }
+/* the focus window: a hairline rectangle, 2 + marks outside opposite corners, the rest of the render veiled; no words on the render */
+.fl-win { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; pointer-events: none; border: 1px solid rgba(4, 3, 1, 0.55); box-shadow: 0 0 0 200vmax rgba(251, 247, 239, 0.5); will-change: transform; }
+.fl-win::before, .fl-win::after { content: ""; position: absolute; width: 13px; height: 13px;
+  background: linear-gradient(rgba(4, 3, 1, 0.7), rgba(4, 3, 1, 0.7)) center / 1px 100% no-repeat, linear-gradient(rgba(4, 3, 1, 0.7), rgba(4, 3, 1, 0.7)) center / 100% 1px no-repeat; }
+.fl-win::before { left: -21px; top: -21px; }
+.fl-win::after { right: -21px; bottom: -21px; }
+.fl-note { display: none; position: absolute; z-index: 3; left: 22px; bottom: 22px; color: var(--faint); font-size: 11px; }
+.fl-text { position: relative; z-index: 1; padding: 0 var(--m); }
+.fl-step { min-height: 64svh; display: flex; flex-direction: column; justify-content: center; padding: 5svh 0 12svh; max-width: 32em; }
+.fl-step.fl-out { min-height: 24svh; padding: 0; }
+.js .fl-step > * { opacity: 0; transform: translateY(22px); transition: opacity 0.7s ease, transform 0.9s var(--ease); }
+.js .fl-step.on > * { opacity: 1; transform: none; }
+.js .fl-step.on > :nth-child(2) { transition-delay: 0.08s; } .js .fl-step.on > :nth-child(3) { transition-delay: 0.16s; } .js .fl-step.on > :nth-child(4) { transition-delay: 0.24s; } .js .fl-step.on > :nth-child(5) { transition-delay: 0.32s; }
+.still .fl-step > *, .still .fl-cyc i { opacity: 1 !important; transform: none !important; transition: none !important; }
+.fl-ttl { font-weight: 300; font-size: clamp(32px, 4vw, 52px); line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+.fl-ttl + p { margin-top: 20px; }
+.fl-step h3 { font-weight: 300; font-size: clamp(27px, 3.1vw, 42px); line-height: 1.06; letter-spacing: -0.03em; text-wrap: balance; margin-bottom: 14px; }
+.fl-step p { color: var(--soft); font-size: clamp(16.5px, 1.3vw, 18.5px); line-height: 1.5; max-width: 28em; text-wrap: pretty; }
+.fl-read { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin-top: 22px; }
+.fl-read b { flex: none; font-weight: 200; font-size: clamp(50px, 6vw, 84px); line-height: 0.84; letter-spacing: -0.045em; white-space: nowrap; }
+.fl-read b small { font-size: 0.28em; font-weight: 300; letter-spacing: 0; margin-left: 0.22em; }
+.fl-read span { flex: 1 1 9em; font-size: 14.5px; line-height: 1.42; color: var(--soft); max-width: 16em; }
+.fl-where { display: flex; flex-wrap: wrap; gap: 6px 22px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--hair); color: var(--faint); font-size: 10.5px; }
+.fl-where span:first-child { display: none; }
+/* 4 cycles, each hair thinner and shorter than the last */
+.fl-cyc { display: grid; grid-template-columns: repeat(4, 44px); align-items: end; margin-top: 20px; }
+.fl-cyc i { display: block; justify-self: center; width: var(--w); height: calc(var(--h) * 0.7); border-radius: 99px 99px 1px 1px; background: var(--ink); transform-origin: 50% 100%; transition: transform 1s var(--ease) 0.3s; }
+.js .fl-step:not(.on) .fl-cyc i { transform: scaleY(0.2); }
+.fl-cyc span { grid-row: 2; text-align: center; color: var(--faint); margin-top: 10px; }
+.fl-cyc figcaption { grid-column: 1 / -1; grid-row: 3; font-size: 14.5px; color: var(--soft); margin-top: 10px; }
+
+/* ---------- 3 · the system: Hair, re-engineered. ---------- */
+.stage { position: relative; isolation: isolate; overflow: hidden; margin: 0 calc(8px - var(--m)); border-radius: 24px; background: #e98a3e; box-shadow: 0 50px 90px -58px rgba(247, 93, 10, 0.85); }
+.stage .ext { position: absolute; inset: 0; z-index: -1; background: url("/assets/site/landing/ai-hair-re-engineered-labelled-v1-top.png") 0 0 / 100% 100% no-repeat; }
+.stage-top { position: relative; padding: 26px 20px 8px; background: linear-gradient(180deg, rgba(255, 240, 212, 0.3), rgba(255, 240, 212, 0) 92%); }
+.stage .k { color: rgba(4, 3, 1, 0.72); margin-bottom: 12px; } .stage .k::before { background: var(--ink); }
+.stage > img { width: 100%; -webkit-mask-image: linear-gradient(transparent, #000 1.5%); mask-image: linear-gradient(transparent, #000 1.5%); }
+.glint { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(104deg, transparent 42%, rgba(255, 255, 255, 0.32) 50%, transparent 58%); transform: translateX(-101%); }
+.js .stage.on .glint { animation: glint 1.8s 0.55s var(--ease) both; }
+@keyframes glint { to { transform: translateX(101%); } }
+.sys-after { display: grid; gap: 30px; margin-top: clamp(26px, 3.6vw, 50px); }
+.key { list-style: none; margin-top: 20px; border-top: 1px solid var(--hair); }
+.key li { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 11px 0 12px; border-bottom: 1px solid var(--hair); }
+.key b { display: flex; align-items: center; gap: 9px; font-weight: 500; font-size: 10.5px; white-space: nowrap; }
+.key .dot { width: 7px; height: 7px; box-shadow: none; }
+.key span { font-size: 14.5px; line-height: 1.25; color: var(--soft); text-align: right; }
+.e51 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 22px; border-top: 1px solid var(--hair); }
+.e51 dt { font-weight: 200; font-size: clamp(74px, 20vw, 170px); line-height: 0.8; letter-spacing: -0.055em; font-variant-numeric: tabular-nums; }
+.e51 dd { margin-top: 14px; color: var(--soft); }
+.ph-h { margin-top: clamp(50px, 7vw, 96px); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; color: var(--faint); }
+.ph-h b { font-weight: 500; color: var(--ink); }
+/* the 5 phases: 1 line, 5 stops, lit as the page passes */
+.phases { --f: clamp(0, calc((var(--p, 1) - 0.14) / 0.3), 1); position: relative; list-style: none; margin-top: 26px; display: grid; gap: 22px; padding-left: 30px; }
+.phases::before, .phases::after { content: ""; position: absolute; left: 5px; top: 8px; bottom: 8px; width: 1px; background: var(--hair); }
+.phases::after { width: 2px; left: 4.5px; background: linear-gradient(var(--amber), var(--sun)); transform-origin: 50% 0; transform: scaleY(var(--f)); }
+.phases li { --on: clamp(0, calc(var(--f) * 4.7 - var(--i) + 0.35), 1); position: relative; display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 6px; align-items: start; opacity: calc(0.42 + 0.58 * var(--on)); }
+.phases li:nth-child(1) { --i: 0; } .phases li:nth-child(2) { --i: 1; } .phases li:nth-child(3) { --i: 2; } .phases li:nth-child(4) { --i: 3; } .phases li:nth-child(5) { --i: 4; }
+.phases li::before { content: ""; position: absolute; left: -30px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--linen); box-shadow: inset 0 0 0 1px rgba(4, 3, 1, 0.4); z-index: 1; }
+.phases li::after { content: ""; position: absolute; left: -30px; top: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--sun); box-shadow: 0 0 0 5px rgba(247, 93, 10, 0.18); opacity: var(--on); z-index: 2; }
+.phases .n { grid-row: span 2; font-weight: 200; font-size: 52px; line-height: 0.8; letter-spacing: -0.05em; }
+.phases h3 { font-weight: var(--stw); text-transform: uppercase; font-size: 22px; line-height: 1; letter-spacing: -0.02em; }
+.phases p { margin-top: 6px; font-size: 15px; line-height: 1.4; color: var(--soft); max-width: 24em; }
+
+.jobs-h { margin-top: clamp(64px, 9vw, 120px); max-width: 15em; }
+.jobs { margin-top: clamp(22px, 3vw, 36px); display: grid; gap: 12px; }
+.job { overflow: hidden; border-radius: 22px; background: var(--milk); box-shadow: 0 0 0 1px var(--hair), 0 40px 70px -56px rgba(4, 3, 1, 0.6); }
+.job .ph { position: relative; overflow: hidden; aspect-ratio: 16 / 10; background: #ded6c8; }
+.job .ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.08); transition: transform 1.8s var(--ease); }
+.job.on .ph img { transform: none; }
+.job .ph b { position: absolute; left: 14px; top: 14px; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; font: 500 11px/1 "JetBrains Mono", monospace; color: var(--ink); background: linear-gradient(120deg, #ffc98a, var(--amber) 45%, var(--sun)); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.6), 0 6px 14px -6px rgba(4, 3, 1, 0.5); }
+.job .t { padding: 18px 20px 22px; }
+.job h3 { font-weight: var(--stw); text-transform: uppercase; font-size: clamp(25px, 2.7vw, 34px); line-height: 0.96; letter-spacing: -0.022em; }
+.job p { margin-top: 8px; font-size: 15.5px; line-height: 1.4; color: var(--soft); max-width: 24em; }
+
+/* ---------- 4 · what changes, and when; then the 1 example ---------- */
+.when-top { display: grid; gap: 14px; }
+.when { list-style: none; margin-top: clamp(26px, 4vw, 50px); border-top: 1px solid var(--hair); }
+.when li { display: grid; gap: 12px; padding: 18px 0 20px; border-bottom: 1px solid var(--hair); }
+.when .mono { color: var(--sun); font-weight: 500; }
+.when h3 { margin-top: 4px; font-weight: 400; font-size: clamp(22px, 2.4vw, 29px); line-height: 1.1; letter-spacing: -0.024em; }
+.when p { margin-top: 4px; font-size: 15.5px; line-height: 1.4; color: var(--soft); }
+/* 12 months as a track; each stage fills its own months */
+.trk { position: relative; height: 10px; border-radius: 99px; background: repeating-linear-gradient(90deg, rgba(4, 3, 1, 0.1) 0 calc(100% / 12 - 2px), transparent calc(100% / 12 - 2px) calc(100% / 12)); }
+.trk i { position: absolute; top: 0; bottom: 0; left: calc((var(--a) - 1) / 12 * 100%); width: calc((var(--b) - var(--a) + 1) / 12 * 100% - 2px); border-radius: 99px;
+  background: linear-gradient(90deg, #ffc27a, var(--amber) 40%, var(--sun)); box-shadow: 0 6px 14px -8px rgba(247, 93, 10, 0.9); transform-origin: 0 50%; }
+.js .stag > li .trk i { transform: scaleX(0); transition: transform 1.1s 0.25s var(--ease); }
+.js .stag.on > li .trk i { transform: none; }
+.js .stag.on > li:nth-child(2) .trk i { transition-delay: 0.4s; } .js .stag.on > li:nth-child(3) .trk i { transition-delay: 0.55s; } .js .stag.on > li:nth-child(4) .trk i { transition-delay: 0.7s; }
+.still .trk i { transform: none !important; }
+.axis { display: none; }
+.judge { margin-top: 22px; display: grid; gap: 6px; }
+.judge p:first-child { font-size: clamp(21px, 2.6vw, 30px); line-height: 1.16; letter-spacing: -0.024em; max-width: 22em; text-wrap: balance; }
+.judge p + p { font-size: 13.5px; color: var(--faint); }
+
+.proof { margin-top: clamp(60px, 9vw, 120px); display: grid; gap: 26px; }
+.m6 { display: flex; align-items: flex-end; gap: 0.16em; font-size: clamp(40px, 11vw, 84px); }
+.m6 .st { font-size: 1em; padding-bottom: 0.08em; }
+.m6 .n { position: relative; font-weight: 200; font-size: 3.5em; line-height: 0.74; letter-spacing: -0.05em; }
+.sunpt { position: absolute; right: -0.14em; top: 0; width: 0.18em; height: 0.18em; min-width: 28px; min-height: 28px; border-radius: 50%; display: grid; place-items: center;
+  background: rgba(255, 255, 255, 0.5); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.9), 0 6px 14px -8px rgba(247, 93, 10, 0.7); }
+.sunpt::after { content: ""; width: 44%; height: 44%; border-radius: 50%; background: radial-gradient(circle at 42% 38%, #fff1cf 0, #ffb45e 46%, #f75d0a 100%); box-shadow: 0 0 10px rgba(247, 93, 10, 0.55); }
+.proof .lede { margin-top: 22px; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pair img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 18px; }
+.pair figcaption, .series figcaption { margin-top: 9px; display: flex; flex-wrap: wrap; column-gap: 10px; row-gap: 2px; font-size: 10.5px; }
+.pair figcaption b, .series figcaption b { font-weight: 500; } .pair figcaption span, .series figcaption span { color: var(--faint); }
+.pair figure:last-child img { box-shadow: 0 34px 60px -40px rgba(247, 93, 10, 0.75); }
+.series { list-style: none; margin-top: clamp(26px, 4vw, 44px); padding-top: 18px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 8px; }
+.series img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; }
+
+/* ---------- 5 · the offer ---------- */
+.offers { margin-top: clamp(30px, 5vw, 56px); display: grid; gap: 16px; }
+.offer { position: relative; display: flex; flex-direction: column; overflow: hidden; border-radius: 28px; background: var(--milk); box-shadow: 0 0 0 1px var(--hair), 0 50px 80px -60px rgba(4, 3, 1, 0.6); }
+.offer::before { content: ""; position: absolute; aspect-ratio: 1; border-radius: 50%; pointer-events: none; }
+.offer.mc::before { right: -20%; top: -30%; width: 80%; background: radial-gradient(closest-side, rgba(247, 93, 10, 0.4), rgba(255, 158, 74, 0.2) 55%, rgba(255, 158, 74, 0) 76%); }
+.offer.bk::before { left: -30%; top: -22%; width: 92%; background: radial-gradient(closest-side, rgba(61, 132, 102, 0.26), rgba(61, 132, 102, 0.1) 55%, rgba(61, 132, 102, 0) 76%); }
+.vis { position: relative; padding: 30px 22px 6px; perspective: 1400px; }
+.laptop { position: relative; width: 88%; padding: 2.2%; border-radius: 14px 14px 4px 4px; background: #17120f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16), 0 34px 50px -30px rgba(4, 3, 1, 0.75);
+  transform: rotateX(calc(10deg - var(--p, 0.5) * 12deg)) rotateY(calc(-9deg + var(--p, 0.5) * 9deg)); transform-origin: 50% 100%; }
+.laptop img { border-radius: 5px; width: 100%; }
+.laptop::after { content: ""; position: absolute; left: -6%; right: -6%; bottom: -9px; height: 9px; border-radius: 0 0 12px 12px; background: linear-gradient(#4a413b, #1d1714); }
+.phone { position: absolute; right: 5%; bottom: -4%; width: 21%; padding: 1%; border-radius: 16px; background: #17120f; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2), 0 24px 34px -18px rgba(4, 3, 1, 0.7);
+  transform: translateY(calc(18px - var(--p, 0.5) * 36px)); }
+.phone img { border-radius: 12px; width: 100%; }
+.book { display: grid; place-items: center; padding: 34px 22px 12px; perspective: 1300px; }
+.book img { width: 56%; border-radius: 3px 8px 8px 3px; transform: rotateY(calc(-34deg + var(--p, 0.5) * 22deg)) rotateX(4deg); transform-origin: 30% 50%;
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(4, 3, 1, 0.08), 34px 30px 50px -22px rgba(4, 3, 1, 0.55), inset 6px 0 10px -6px rgba(0, 0, 0, 0.35); }
+.offer .body { position: relative; flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 22px 22px 26px; }
+.offer .tag { color: var(--soft); }
+.offer h3 { font-weight: var(--stw); text-transform: uppercase; font-size: clamp(28px, 3.4vw, 42px); line-height: 0.96; letter-spacing: -0.025em; }
+.offer p { font-size: 16.5px; line-height: 1.42; color: var(--soft); max-width: 27em; }
+.inside { list-style: none; width: 100%; margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px 22px; font-size: 15px; line-height: 1.3; }
+.inside li { display: flex; align-items: baseline; gap: 10px; } .inside .dot { width: 7px; height: 7px; box-shadow: none; transform: translateY(-1px); }
+.offer .btn { margin-top: 12px; }
+.offer .fine { font-size: 12.5px; color: var(--faint); }
+
+/* ---------- 6 · the founder ---------- */
+.founder { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; }
+.founder .ph { border-radius: 24px; overflow: hidden; box-shadow: 0 44px 70px -52px rgba(4, 3, 1, 0.65); max-width: 420px; }
+.founder .ph img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 50% 22%; }
+blockquote { font-weight: 300; font-size: clamp(27px, 6.4vw, 46px); line-height: 1.1; letter-spacing: -0.028em; text-wrap: balance; }
+.sig { margin-top: 16px; display: flex; align-items: baseline; gap: 12px; font-size: 18px; }
+.sig .mono { color: var(--faint); }
+.founder .lede { margin-top: 20px; font-size: 16.5px; }
+.nums { margin-top: 26px; padding-top: 20px; border-top: 1px solid var(--hair); display: grid; grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; gap: 12px; }
+.nums b { display: block; font-weight: 200; font-size: clamp(40px, 10vw, 68px); line-height: 0.95; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.nums .mono { display: block; margin-top: 8px; font-size: 9.5px; line-height: 1.5; color: var(--faint); max-width: 13em; }
+
+/* ---------- 7 · questions ---------- */
+.faq { display: grid; gap: 26px; }
+.faq .lede { margin-top: 16px; }
+.qa { border-top: 1px solid var(--hair); }
+.qa details { border-bottom: 1px solid var(--hair); }
+.qa summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 19px 0; font-size: clamp(19px, 2.1vw, 24px); line-height: 1.2; letter-spacing: -0.02em; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary::after { content: "+"; flex: none; font: 400 22px/1 "JetBrains Mono", monospace; color: var(--sun); transition: transform 0.3s var(--ease); }
+.qa details[open] summary::after { transform: rotate(45deg); }
+.qa details p { padding: 0 34px 22px 0; font-size: 16.5px; line-height: 1.45; color: var(--soft); max-width: 36em; }
+
+/* ---------- 8 · the close: the free guide, and the sun coming up ---------- */
+.closing { --cap: clamp(120px, 21vw, 300px); position: relative; margin-top: clamp(84px, 12vw, 160px); overflow: hidden; padding: clamp(30px, 6vw, 80px) 0 calc(var(--cap) + clamp(34px, 5vw, 64px)); }
+.closing .in { width: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.gd { margin-top: clamp(26px, 4vw, 44px); display: flex; flex-direction: column; align-items: center; gap: 20px; }
+.gd .cover { width: 132px; border-radius: 4px 8px 8px 4px; transform: rotate(-4deg); box-shadow: 0 0 0 1px rgba(4, 3, 1, 0.1), 18px 22px 36px -16px rgba(4, 3, 1, 0.6); }
+.gd .mono { color: var(--soft); }
+.gd h3 { margin-top: 8px; font-weight: 300; font-size: clamp(22px, 2.6vw, 30px); letter-spacing: -0.024em; line-height: 1.12; }
+.gd .cap { margin-top: 18px; }
+.dawn { --r: clamp(0, calc((var(--p, 1) - 0.1) / 0.34), 1); position: absolute; left: 50%; top: calc(100% - var(--cap)); width: clamp(760px, 132vw, 1900px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle at 50% 6%, #ffedca 0, #ffc680 9%, #ff9e4a 22%, #f75d0a 50%); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 110px 6px rgba(247, 93, 10, 0.34);
+  transform: translate3d(-50%, calc((1 - var(--r)) * var(--cap) * 0.92), 0); }
+
+footer { padding-bottom: calc(30px + env(safe-area-inset-bottom)); }
+footer .row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; }
+footer .lock { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 12px; }
+footer .lock img { height: 24px; width: auto; } footer .lock span { font-size: 13.5px; letter-spacing: -0.01em; }
+footer .legal { font-size: 13px; line-height: 1.6; color: var(--faint); max-width: 44em; }
+footer .legal a + a { margin-left: 10px; }
+.seal { flex: none; width: 46px; height: 46px; border-radius: 22%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.55); box-shadow: inset 0 0 0 1px rgba(4, 3, 1, 0.2); }
+.seal img { height: 58%; width: auto; }
+
+/* ---------- wider screens ---------- */
+@media (min-width: 560px) {
+  .legend { font-size: 10px; gap: 26px; margin-bottom: 18px; } .legend li { flex-direction: row; gap: 9px; }
+  .series { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .inside { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gd { flex-direction: row; text-align: left; gap: 34px; } .gd .cover { width: 150px; }
+}
+@media (min-width: 700px) {
+  .jobs { grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .job .ph { aspect-ratio: 4 / 3; }
+  .offers { grid-template-columns: 1.4fr 1fr; gap: 22px; }
+  .offer .body { padding: 26px 32px 32px; }
+  .vis { padding: 44px 34px 10px; } .book { padding-top: 50px; }
+  .when li { grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); column-gap: 40px; align-items: center; }
+  .axis { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.5fr); column-gap: 40px; padding: 10px 0 0; color: var(--faint); }
+  .axis div { grid-column: 2; display: grid; grid-template-columns: repeat(12, 1fr); font-size: 9.5px; }
+}
+@media (min-width: 900px) {
+  nav .links { display: flex; }
+  .cue { display: flex; }
+  .hero-copy > .mono.tagline { display: block; position: absolute; left: var(--m); bottom: calc(100% + 28px); margin: 0; writing-mode: vertical-rl; white-space: nowrap; transform: rotate(180deg); color: var(--faint); font-size: 10.5px; }
+  .act { flex-direction: row; justify-content: center; align-items: flex-start; gap: 34px; margin-top: 20px; }
+  .hero .lede { margin-top: 4px; text-align: right; max-width: 19em; }
+  .cap { margin-top: 0; width: 460px; text-align: left; }
+  .drivers { grid-template-columns: 1fr 1fr; grid-template-rows: repeat(4, auto); grid-auto-flow: column; column-gap: 70px; }
+  .stage { margin: 0; border-radius: 32px; }
+  .stage-top { padding: 40px 48px 12px; }
+  .stage .k { margin-bottom: 16px; }
+  .ttl.row { display: flex; align-items: flex-end; gap: 0.22em; }
+  .sys-after { grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); column-gap: 70px; align-items: end; }
+  .key { display: none; }
+  .fl { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+  .fl-stage { grid-column: 2; grid-row: 1; align-self: start; height: 100vh; height: 100svh; z-index: 0; background: none; }
+  .fl-stage::after { display: none; }
+  .fl-text { grid-column: 1; grid-row: 1; }
+  .fl-step { min-height: 100vh; min-height: 100svh; padding: 14vh 0; }
+  .fl-step.fl-out { min-height: 50vh; }
+  .fl-note { display: block; }
+  .fl-read { margin-top: 30px; } .fl-cyc { grid-template-columns: repeat(4, 54px); margin-top: 30px; } .fl-cyc i { height: var(--h); }
+  .fl-where { margin-top: 26px; font-size: 11.5px; } .fl-where span:first-child { display: inline; }
+  .e51 { grid-template-columns: repeat(3, minmax(0, auto)); justify-content: space-between; column-gap: 40px; padding-top: 0; border-top: 0; }
+  .e51 dt { font-size: clamp(90px, 10.5vw, 150px); }
+  .phases { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0 26px; padding: 34px 0 0; }
+  .phases::before, .phases::after { left: 0; right: 0; top: 5px; bottom: auto; width: auto; height: 1px; }
+  .phases::after { height: 2px; top: 4.5px; left: 0; background: linear-gradient(90deg, var(--amber), var(--sun)); transform-origin: 0 50%; transform: scaleX(var(--f)); }
+  .phases li { display: block; }
+  .phases li::before, .phases li::after { left: 0; top: -34px; }
+  .phases .n { display: block; font-size: 76px; }
+  .phases h3 { margin-top: 16px; font-size: 24px; }
+  .when-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 70px; align-items: end; }
+  .proof { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr); column-gap: 70px; align-items: end; }
+  .pair { gap: 14px; }
+  .series { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+  .founder { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 80px; align-items: center; }
+  .founder .ph { max-width: none; } .founder .ph img { aspect-ratio: 3 / 4; object-position: 50% 50%; }
+  .faq { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); column-gap: 80px; align-items: start; }
+  .float { left: auto; right: 26px; bottom: 26px; transform: translateY(180%); } .float.on { transform: none; }
+}
+@media (min-width: 1180px) { .rail { display: flex; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .js .ln > i, .js .rv, .js .stag > *, .js .stag > li .trk i { transform: none; opacity: 1; transition: none; }
+  .glow, .ring, .cue::after, .js .disc, .js .cut img, .js .pin, .pin.on::after, .js .stage.on .glint { animation: none; }
+  .js .fl-step > *, .fl-cyc i { transition: none; } .fl-glow { animation: none; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="bar" aria-hidden="true"></div>
+<aside class="rail" aria-label="Chapters">
+  <a href="#drivers" data-ch="drivers"><span class="mono">01 Drivers</span><i></i></a>
+  <a href="#system" data-ch="system"><span class="mono">02 System</span><i></i></a>
+  <a href="#proof" data-ch="proof"><span class="mono">03 Proof</span><i></i></a>
+  <a href="#masterclass" data-ch="masterclass"><span class="mono">04 Masterclass</span><i></i></a>
+  <a href="#founder" data-ch="founder"><span class="mono">05 Founder</span><i></i></a>
+  <a href="#guide-form" data-ch="guide-form"><span class="mono">06 Free guide</span><i></i></a>
+</aside>
+<a class="btn sun float" href="#guide-form">Get the free guide</a>
+
+<main>
+<canvas id="dust" aria-hidden="true"></canvas>
+
+<!-- ===== 1 · Hero: hair first ===== -->
+<section class="hero" id="top">
+  <header class="in">
+    <nav>
+      <a class="mark" href="/" aria-label="SŮNH"><img src="/assets/site/wordmark-ink.svg" alt="sůnh"></a>
+      <span class="line">Hair, re-engineered.</span>
+      <div class="links">
+        <a href="#system">The system</a>
+        <a href="#proof">The proof</a>
+        <a href="#masterclass">Masterclass</a>
+        <a href="#book">The book</a>
+        <a class="btn ink" href="#guide-form">Free guide</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="fig">
+    <div class="cut">
+      <i class="glow"></i><i class="ring"></i><i class="disc"></i>
+      <img src="/assets/site/landing/hero-back.webp" width="1252" height="1198" alt="A full head of dark hair, seen from behind.">
+      <b class="pin on" style="left: 52.5%; top: 20.5%" aria-hidden="true">1</b>
+      <b class="pin" style="left: 40.5%; top: 31%" aria-hidden="true">2</b>
+      <b class="pin" style="left: 63%; top: 40%" aria-hidden="true">3</b>
+    </div>
+  </div>
+
+  <div class="hero-copy in" data-fitbox>
+    <p class="mono tagline">RE5 · The hair growth system</p>
+    <ul class="legend mono" aria-label="The 3 jobs of RE5">
+      <li class="on"><b>1</b>Calm the scalp</li>
+      <li><b>2</b>Stop the loss</li>
+      <li><b>3</b>Wake the follicles</li>
+    </ul>
+    <h1 class="st" data-fit="1" data-fit-wide="0.8" data-max="15">
+      <span class="ln lt"><i>Stop guessing,</i></span>
+      <span class="ln"><i>start growing.</i></span>
+    </h1>
+    <div class="act">
+      <p class="lede">Start with the free Hair Loss Kickstart Guide: why the serum and the pill stop working.</p>
+      <div class="cap">
+        <form class="capture" novalidate>
+          <input type="email" name="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+          <button class="btn sun" type="submit">Get the free guide</button>
+        </form>
+        <p class="done" hidden></p>
+        <p class="micro">Unsubscribe in 1 click. Your email is never sold. Ages 16 and over. <a href="/privacy">Privacy</a></p>
+      </div>
+    </div>
+    <p class="mono cue" aria-hidden="true">Scroll</p>
+  </div>
+</section>
+
+<!-- ===== 2 · The 8 drivers ===== -->
+<section id="drivers">
+  <div class="band" data-par>
+    <span class="big8" aria-hidden="true">8</span>
+    <div class="in" data-fitbox>
+      <p class="mono k">01 · Why the bottle is not the plan</p>
+      <h2 class="st" data-rv data-fit="0.96" data-fit-wide="0.72" data-max="17">
+        <span class="ln"><i>Hair loss is</i></span>
+        <span class="ln"><i>8 drivers.</i></span>
+        <span class="ln lt"><i>A serum</i></span>
+        <span class="ln lt"><i>touches one.</i></span>
+      </h2>
+    </div>
+  </div>
+  <div class="in">
+    <ol class="drivers stag" data-rv>
+      <li><span class="mono no">01</span><h3>Hormonal <i class="dot" aria-hidden="true"></i></h3><p>DHT telling a sensitive follicle to shrink.</p></li>
+      <li><span class="mono no">02</span><h3>Inflammatory</h3><p>A low-grade fire around the follicle you mostly cannot feel.</p></li>
+      <li><span class="mono no">03</span><h3>Oxidative</h3><p>The power supply failing.</p></li>
+      <li><span class="mono no">04</span><h3>Vascular</h3><p>The supply line. Blood that reaches the follicle unreliably.</p></li>
+      <li><span class="mono no">05</span><h3>Nutritional <i class="dot" aria-hidden="true"></i></h3><p>Iron, zinc, vitamin D and protein that have to arrive, and often do not.</p></li>
+      <li><span class="mono no">06</span><h3>Structural</h3><p>Stiff tissue around the follicle, so every growth signal lands softer.</p></li>
+      <li><span class="mono no">07</span><h3>Growth signalling <i class="dot" aria-hidden="true"></i></h3><p>The follicle's go switch, gone quiet. The stem cells are still there.</p></li>
+      <li><span class="mono no">08</span><h3>Scalp surface <i class="dot" aria-hidden="true"></i></h3><p>Oil, pH, the yeast and the barrier.</p></li>
+    </ol>
+    <div class="note mono"><span><i class="dot" aria-hidden="true"></i>The 4 major drivers</span><span>Most people run 3 or 4 at once</span></div>
+  </div>
+</section>
+
+<!-- ===== 2b · The follicle: where the drivers land. A rendered illustration, a brand picture, never evidence.
+     Wording from the Kickstart Guide v1.12 draft (ch 3, 4, 8) and BRAND-BIBLE §10. The section ends on the whole follicle; "Hair, re-engineered." follows as the next section. ===== -->
+<section class="fl-sec" id="follicle" aria-label="The follicle">
+  <div class="fl">
+    <div class="fl-stage">
+      <div class="fl-cam">
+        <img src="/assets/site/landing/ai-follicle-grown-v1.webp" width="1672" height="941" loading="lazy" alt="A cross-section of scalp skin with 1 hair follicle. The hair rises out of the skin; at the follicle's base the bulb wraps a glowing papilla, fed by fine capillaries; a small oil gland sits on its upper third.">
+        <i class="fl-glow" aria-hidden="true"></i>
+      </div>
+      <div class="fl-win" aria-hidden="true"></div>
+      <span class="fl-note mono" aria-hidden="true">Illustration</span>
+    </div>
+    <div class="fl-text">
+      <div class="fl-step">
+        <p class="mono k">The follicle</p>
+        <h2 class="fl-ttl">A follicle is the pocket of skin each hair grows from.</h2>
+        <p>8 drivers decide whether it shrinks or grows. Here is where they land.</p>
+      </div>
+      <div class="fl-step">
+        <p class="mono k">Job 1 · Calm the scalp</p>
+        <h3>A calm scalp is the ground every other tool stands on.</h3>
+        <p>Oil, pH, the yeast and the barrier decide whether your scalp accepts or rejects what you put on it. Most scalps are irritated without their owner feeling it.</p>
+        <div class="fl-read"><b>4.5–5.5<small>pH</small></b><span>The shampoo's pH. Your scalp is mildly acidic.</span></div>
+        <p class="fl-where mono"><span>The surface</span><span>Drivers: scalp surface, inflammatory</span></p>
+      </div>
+      <div class="fl-step">
+        <p class="mono k">Job 2 · Stop the loss</p>
+        <h3>A brake holds. It does not grow.</h3>
+        <p>DHT, the hormone the scalp makes from testosterone, tells the follicle to shrink, cycle after cycle. The follicle is alive the whole time.</p>
+        <figure class="fl-cyc" aria-label="4 cycles: each hair comes back thinner and shorter than the last">
+          <i style="--w: 8px; --h: 84px"></i><i style="--w: 6px; --h: 68px"></i><i style="--w: 4px; --h: 52px"></i><i style="--w: 2.4px; --h: 36px"></i>
+          <span class="mono">1</span><span class="mono">2</span><span class="mono">3</span><span class="mono">4</span>
+          <figcaption>Each hair comes back thinner and shorter than the last.</figcaption>
+        </figure>
+        <p class="fl-where mono"><span>The follicle</span><span>Driver: hormonal</span></p>
+      </div>
+      <div class="fl-step">
+        <p class="mono k">Job 3 · Wake the follicles</p>
+        <h3>Asleep, not dead.</h3>
+        <p>The stem cells that build a hair are still in it. What has gone quiet is the signal that tells them to start. A stamp, red light, massage and the few actives that reach deep enough give it a reason to start again.</p>
+        <div class="fl-read"><b>3–4<small>mm</small></b><span>How deep the follicle's control centre sits, behind a barrier built to keep things out.</span></div>
+        <p class="fl-where mono"><span>The control centre</span><span>Drivers: growth signalling, vascular</span></p>
+      </div>
+      <div class="fl-step fl-out" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 3 · The system ===== -->
+<section class="sec" id="system">
+  <div class="in">
+    <!-- The line alone, as large as the surface allows (BRAND-BIBLE: Outfit 300, sentence case, never paired with a second line),
+         on the picture's own field: the strip behind is the picture's top edge, carried upward. The picture is shown whole. -->
+    <div class="stage rv" data-rv>
+      <i class="ext" aria-hidden="true"></i>
+      <div class="stage-top" data-fitbox>
+        <p class="mono k">02 · The RE5 hair growth system</p>
+        <h2 class="ttl xl row" data-rv data-fit="1" data-fit-wide="0.985" data-fit-row data-max="24">
+          <span class="ln"><i>Hair,</i></span>
+          <span class="ln"><i>re-engineered.</i></span>
+        </h2>
+      </div>
+      <img src="/assets/site/landing/ai-hair-re-engineered-labelled-v1.webp" width="1672" height="941" loading="lazy" alt="A man with thick dark hair, face turned to the sun, eyes closed. 5 things are marked on his hair: hair density, hair thickness, hair growth rate, hairline stability and follicle vitality.">
+      <i class="glint" aria-hidden="true"></i>
+    </div>
+    <div class="sys-after">
+      <div>
+        <p class="lede rv" data-rv>RE5 is the system: 8 biological drivers, 5 phases, built where Eastern botanical tradition and Western clinical science agree.</p>
+        <!-- the picture's own 5 labels, set again where a phone shows them too small to read -->
+        <ul class="key stag" data-rv aria-hidden="true">
+          <li><b class="mono"><i class="dot"></i>Hair density</b><span>More hairs per cm²</span></li>
+          <li><b class="mono"><i class="dot"></i>Hairline stability</b><span>A fuller, stronger hairline</span></li>
+          <li><b class="mono"><i class="dot"></i>Hair thickness</b><span>Stronger, thicker shafts</span></li>
+          <li><b class="mono"><i class="dot"></i>Hair growth rate</b><span>Faster regrowth cycle</span></li>
+          <li><b class="mono"><i class="dot"></i>Follicle vitality</b><span>Healthier, active follicles</span></li>
+        </ul>
+      </div>
+      <dl class="e51 rv d1" data-rv>
+        <div><dt data-count="8">8</dt><dd class="mono">drivers</dd></div>
+        <div><dt data-count="5">5</dt><dd class="mono">phases</dd></div>
+        <div><dt data-count="1">1</dt><dd class="mono">system</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="in">
+    <p class="mono ph-h"><b>The 5 phases</b><span>All 5 run at the same time, every week</span></p>
+    <ol class="phases" data-par>
+      <li><span class="n">1</span><h3>Reset</h3><p>Clear the ground: calm the surface, take the irritants out.</p></li>
+      <li><span class="n">2</span><h3>Reduce</h3><p>The brake: DHT and inflammation turned down.</p></li>
+      <li><span class="n">3</span><h3>Restore</h3><p>Feed and supply: nutrients, blood flow, a loose scalp.</p></li>
+      <li><span class="n">4</span><h3>Regenerate</h3><p>Wake the follicles: the stamp, the light, the actives.</p></li>
+      <li><span class="n">5</span><h3>Retain</h3><p>Hold it: the rhythm that keeps the result.</p></li>
+    </ol>
+
+    <h3 class="ttl jobs-h rv" data-rv>Every tool in RE5 does at least 1 of 3 jobs.</h3>
+    <div class="jobs">
+      <article class="job rv" data-rv>
+        <div class="ph"><img src="/assets/site/landing/job-calm.jpg" width="1200" height="900" loading="lazy" alt="A healthy scalp at the crown, under thick dark hair."><b aria-hidden="true">1</b></div>
+        <div class="t"><h3>Calm the scalp</h3><p>A calm scalp is the ground every other tool stands on.</p></div>
+      </article>
+      <article class="job rv d1" data-rv>
+        <div class="ph"><img src="/assets/site/landing/job-stop.jpg" width="1200" height="900" loading="lazy" alt="Loose strands of shed hair around a black comb."><b aria-hidden="true">2</b></div>
+        <div class="t"><h3>Stop the loss</h3><p>A brake holds what you have. It does not grow anything back.</p></div>
+      </article>
+      <article class="job rv d2" data-rv>
+        <div class="ph"><img src="/assets/site/landing/job-wake.jpg" width="1200" height="900" loading="lazy" alt="A red light device held over a scalp at the parting."><b aria-hidden="true">3</b></div>
+        <div class="t"><h3>Wake the follicles</h3><p>In pattern loss the follicle is asleep, not dead.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 4 · The proof: the clock, then 1 example. His own frames, dated, cropped only, never under glass ===== -->
+<section class="sec" id="proof">
+  <div class="in">
+    <div class="when-top">
+      <div>
+        <p class="mono k">03 · The proof</p>
+        <h2 class="ttl rv" data-rv>What changes, and when.</h2>
+      </div>
+      <p class="lede rv d1" data-rv>Here is what changed for me, in the order it changed, on the clock the trials ran on.</p>
+    </div>
+    <ol class="when stag" data-rv>
+      <li><div><span class="mono">Month 1 to 2</span><h3>The scalp</h3><p>Less oil by the evening, less itch, no flakes on the collar.</p></div><div class="trk" style="--a: 1; --b: 2"><i></i></div></li>
+      <li><div><span class="mono">Month 2 to 4</span><h3>The shed settles</h3><p>Fewer hairs on the pillow and in the drain.</p></div><div class="trk" style="--a: 2; --b: 4"><i></i></div></li>
+      <li><div><span class="mono">Month 3 to 6</span><h3>The first regrowth</h3><p>Fine and short, at the crown first.</p></div><div class="trk" style="--a: 3; --b: 6"><i></i></div></li>
+      <li><div><span class="mono">Month 6 to 12</span><h3>The hairs thicken</h3><p>The part narrows, the crown fills in.</p></div><div class="trk" style="--a: 6; --b: 12"><i></i></div></li>
+    </ol>
+    <div class="axis mono" aria-hidden="true"><div><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span></div></div>
+    <div class="judge rv" data-rv>
+      <p>6 months is the first honest judgement. 12 is when the picture is clear.</p>
+      <p>This is my timeline. Yours may run slower or faster.</p>
+    </div>
+
+    <div class="proof">
+      <div class="rv" data-rv>
+        <p class="mono k">1 example · my photos, dated</p>
+        <div class="m6"><span class="st">Month</span><span class="n">6<i class="sunpt" aria-hidden="true"></i></span></div>
+        <p class="lede">Since October 2025 I have taken a hairline frame every month: same phone, same hand. The first photo is the before, from June 2025, 4 months before I started. The second is March 2026, month 6.</p>
+      </div>
+      <div class="pair">
+        <figure class="rv" data-rv>
+          <img src="/assets/site/landing/before-2025-06-10.jpg" width="1004" height="1360" loading="lazy" style="object-position: 50% 12%" alt="The hairline in June 2025, hair held back: the temples and the front thinned.">
+          <figcaption class="mono"><b>Before</b><span>2025-06-10</span></figcaption>
+        </figure>
+        <figure class="rv d1" data-rv>
+          <img src="/assets/site/landing/frame-2026-03-12.jpg" width="1100" height="1467" loading="lazy" style="object-position: 50% 0%" alt="The hairline in March 2026, hair held back: the front filled in.">
+          <figcaption class="mono"><b>Month 6</b><span>2026-03-12</span></figcaption>
+        </figure>
+      </div>
+    </div>
+    <ol class="series stag" data-rv aria-label="The monthly frames, October 2025 to March 2026">
+      <li><figure><img src="/assets/site/landing/frame-2025-10-24.jpg" width="640" height="853" loading="lazy" style="object-position: 50% 68%" alt="October 2025, from above."><figcaption class="mono"><b>Month 1</b><span>2025-10-24</span></figcaption></figure></li>
+      <li><figure><img src="/assets/site/landing/frame-2025-11-25.jpg" width="640" height="853" loading="lazy" style="object-position: 50% 32%" alt="November 2025, hairline."><figcaption class="mono"><b>Month 2</b><span>2025-11-25</span></figcaption></figure></li>
+      <li><figure><img src="/assets/site/landing/frame-2025-12-17.jpg" width="640" height="853" loading="lazy" style="object-position: 50% 32%" alt="December 2025, hairline."><figcaption class="mono"><b>Month 3</b><span>2025-12-17</span></figcaption></figure></li>
+      <li><figure><img src="/assets/site/landing/frame-2026-01-04.jpg" width="640" height="853" loading="lazy" style="object-position: 50% 46%" alt="January 2026, hairline."><figcaption class="mono"><b>Month 4</b><span>2026-01-04</span></figcaption></figure></li>
+      <li><figure><img src="/assets/site/landing/frame-2026-02-01.jpg" width="640" height="853" loading="lazy" style="object-position: 50% 27%" alt="February 2026, hairline."><figcaption class="mono"><b>Month 5</b><span>2026-02-01</span></figcaption></figure></li>
+      <li><figure><img src="/assets/site/landing/frame-2026-03-12.jpg" width="1100" height="1467" loading="lazy" style="object-position: 50% 9%" alt="March 2026, hairline."><figcaption class="mono"><b>Month 6</b><span>2026-03-12</span></figcaption></figure></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ===== 5 · The offer: the Masterclass and the book. No price is printed; prices live at checkout ===== -->
+<section class="sec" id="masterclass">
+  <div class="in" data-fitbox>
+    <p class="mono k">04 · The whole system</p>
+    <h2 class="st" data-rv data-fit="0.96" data-fit-wide="0.66" data-max="17">
+      <span class="ln"><i>The whole</i></span>
+      <span class="ln"><i>system,</i></span>
+      <span class="ln lt"><i>not another</i></span>
+      <span class="ln lt"><i>bottle.</i></span>
+    </h2>
+    <div class="offers">
+      <article class="offer mc rv" data-rv data-par>
+        <div class="vis">
+          <div class="laptop"><img src="/assets/site/landing/mc-laptop.jpg" width="1400" height="875" loading="lazy" alt="The RE5 Masterclass on a laptop: the 5 phases beside a lesson."></div>
+          <div class="phone"><img src="/assets/site/landing/mc-phone.jpg" width="520" height="1125" loading="lazy" alt="The RE5 Masterclass on a phone."></div>
+        </div>
+        <div class="body">
+          <p class="mono tag">[Founding 20]</p>
+          <h3>The RE5 Masterclass</h3>
+          <p>The first 20 members get 30 percent off for as long as they stay, and a free 1-hour call with me.</p>
+          <ul class="inside">
+            <li><i class="dot" aria-hidden="true"></i>The video masterclass</li>
+            <li><i class="dot" aria-hidden="true"></i>The complete weekly schedule</li>
+            <li><i class="dot" aria-hidden="true"></i>The product guides</li>
+            <li><i class="dot" aria-hidden="true"></i>The blood work guide</li>
+            <li><i class="dot" aria-hidden="true"></i>The master table: 57 tools</li>
+            <li><i class="dot" aria-hidden="true"></i>The monthly live call</li>
+          </ul>
+          <a class="btn sun" href="/waitlist">Join the waitlist <span class="arr" aria-hidden="true">→</span></a>
+          <p class="fine">The Masterclass opens to the waitlist first.</p>
+        </div>
+      </article>
+      <article class="offer bk rv d1" data-rv data-par id="book">
+        <div class="book"><img src="/assets/site/landing/book-cover.jpg" width="900" height="1277" loading="lazy" alt="The RE5 All Natural Protocol, the book's cover."></div>
+        <div class="body">
+          <p class="mono tag">The book · 2026</p>
+          <h3>The RE5 All Natural Protocol</h3>
+          <p>The complete natural route as 1 book with its sheets, bought once, with 30 days to return it.</p>
+          <a class="btn ink" href="#">Get the book <span class="arr" aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 6 · The founder: the story behind the system, kept short ===== -->
+<section class="sec" id="founder">
+  <div class="in founder">
+    <div class="ph rv" data-rv><img src="/assets/site/landing/founder.jpg" width="1000" height="1333" loading="lazy" alt="Solomon, to camera, earphones in."></div>
+    <div class="rv d1" data-rv>
+      <p class="mono k">05 · The founder</p>
+      <blockquote>Each thing I tried was sold to me as the answer. Turns out each one was only a piece of it.</blockquote>
+      <p class="sig">— Solomon <span class="mono">Founder, SŮNH</span></p>
+      <p class="lede">SŮNH is a hair-restoration brand built by 1 person who lost his hair, tried the pill, and went back to the science and to his own roots.</p>
+      <div class="nums">
+        <div><b data-count="5000">5,000</b><span class="mono">hours of research</span></div>
+        <div><b data-count="4">4</b><span class="mono">years</span></div>
+        <div><b data-count="57">57</b><span class="mono">tools, each read against its paper</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 7 · Questions ===== -->
+<section class="sec" id="questions">
+  <div class="in faq">
+    <div>
+      <p class="mono k">06 · Questions</p>
+      <h2 class="ttl rv" data-rv>No hype, real timelines.</h2>
+      <p class="lede rv" data-rv>A mechanism behind every claim, and a ceiling stated for every tool.</p>
+    </div>
+    <div class="qa rv" data-rv>
+      <details open>
+        <summary>Who is it for?</summary>
+        <p>Someone with pattern loss who wants the whole system, not another bottle, and will run it for a year.</p>
+      </details>
+      <details>
+        <summary>How long does it take?</summary>
+        <p>6 months is the first honest judgement. 12 is when the picture is clear. This is my timeline. Yours may run slower or faster.</p>
+      </details>
+      <details>
+        <summary>What does not come back?</summary>
+        <p>A follicle smooth for many years, or scarred. And past Norwood III the drugs come into the conversation.</p>
+      </details>
+      <details>
+        <summary>I am on a prescription. Does it fit?</summary>
+        <p>The Masterclass covers pharmaceutical and natural, together, so a prescription and the stack never collide.</p>
+      </details>
+      <details>
+        <summary>Is this medical advice?</summary>
+        <p>No. This page is for education, not medical advice. It is written for androgenetic alopecia, pattern hair loss.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== 8 · The close: the free guide ===== -->
+<section class="closing" data-par id="guide-form">
+  <i class="dawn" aria-hidden="true"></i>
+  <div class="in" data-fitbox>
+    <h2 class="st" data-rv data-fit="0.96" data-fit-wide="0.7" data-max="20">
+      <span class="ln lt"><i>Old roots.</i></span>
+      <span class="ln"><i>New growth.</i></span>
+    </h2>
+    <div class="gd rv" data-rv>
+      <img class="cover" src="/assets/site/landing/guide-cover.jpg" width="900" height="1275" loading="lazy" alt="The Hair Loss Kickstart Guide, its cover.">
+      <div>
+        <p class="mono">The Hair Loss Kickstart Guide · free · 13 tools</p>
+        <h3>Why the serum and the pill stop working.</h3>
+        <div class="cap">
+          <form class="capture" novalidate>
+            <input type="email" name="email" autocomplete="email" placeholder="Email address" aria-label="Email address" required>
+            <button class="btn sun" type="submit">Get the free guide</button>
+          </form>
+          <p class="done" hidden></p>
+          <p class="micro">Unsubscribe in 1 click. Your email is never sold. Ages 16 and over. <a href="/privacy">Privacy</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="in">
+  <div class="row">
+    <div>
+      <div class="lock"><img src="/assets/site/wordmark-ink.svg" alt="sůnh"><span>Hair, re-engineered.</span></div>
+      <div class="legal">
+        <span>This page is for education, not medical advice. It is written for androgenetic alopecia, pattern hair loss.</span><br>
+        <span>© 2026 SUNH Wellness Limited</span> <a href="/privacy">Privacy</a><a href="/terms">Terms</a>
+      </div>
+    </div>
+    <div class="seal" aria-hidden="true"><img src="/assets/site/sheng.svg" alt=""></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement, still = root.classList.contains("still");
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, el) { return (el || document).querySelector(s); }, $$ = function (s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); };
+
+  /* --- fit: every statement is set to the width of its stage --- */
+  function fit() {
+    var wide = innerWidth >= 900;
+    $$("[data-fit]").forEach(function (el) {
+      var box = el.closest("[data-fitbox]") || el.parentNode, cs = getComputedStyle(box);
+      var W = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var frac = parseFloat((wide && el.dataset.fitWide) || el.dataset.fit);
+      el.style.fontSize = "100px";
+      var mw = 0, row = wide && el.hasAttribute("data-fit-row"), parts = $$(".ln > i", el);
+      parts.forEach(function (i) { var w = i.getBoundingClientRect().width; mw = row ? mw + w : Math.max(mw, w); });
+      if (row) mw += 22 * (parts.length - 1);
+      if (!mw) return;
+      var px = 100 * W * frac / mw, cap = innerHeight * parseFloat(el.dataset.max || 18) / 100;
+      el.style.fontSize = Math.max(30, Math.min(px, cap)).toFixed(1) + "px";
+    });
+    // the hero: the head fills the room between the nav and the words; the shoulders fade out under the first line
+    var copy = $(".hero-copy"), cut = $(".cut"), hero = $(".hero");
+    if (copy && cut) {
+      var pad = wide ? 74 : 68, room = hero.offsetHeight - copy.offsetHeight - pad;
+      var h = Math.max(280, Math.min(room / 0.7, innerWidth * 1.8, innerHeight * 0.9));
+      cut.style.setProperty("--cut-h", h.toFixed(0) + "px");
+      cut.style.setProperty("--cut-top", (pad + Math.max(0, room - 0.7 * h) * 0.5 - 0.012 * h).toFixed(0) + "px");
+      cut.style.setProperty("--disc-d", Math.min(0.72 * h, innerWidth * 0.9).toFixed(0) + "px");
+    }
+  }
+
+  /* --- reveals --- */
+  var io = "IntersectionObserver" in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("on"); count(e.target); io.unobserve(e.target); } });
+  }, { threshold: 0.14, rootMargin: "0px 0px -6% 0px" }) : null;
+  $$("[data-rv]").forEach(function (el) { if (io && !still) io.observe(el); else el.classList.add("on"); });
+
+  /* --- the numbers count up once --- */
+  function count(scope) {
+    if (still || reduce) return;
+    $$("[data-count]", scope).forEach(function (b) {
+      if (b.dataset.done) return; b.dataset.done = 1;
+      var to = +b.dataset.count, t0 = performance.now(), dur = to > 100 ? 1400 : 900;
+      (function step(t) {
+        var p = Math.min(1, (t - t0) / dur), v = Math.round(to * (1 - Math.pow(1 - p, 3)));
+        b.textContent = v.toLocaleString("en-US"); if (p < 1) requestAnimationFrame(step);
+      })(t0);
+    });
+  }
+
+  /* --- the 3 jobs take turns on the head --- */
+  var pins = $$(".pin"), legend = $$(".legend li"), turn = 0;
+  if (reduce || still) { pins.concat(legend).forEach(function (el) { el.classList.add("on"); }); }
+  else setInterval(function () {
+    if (document.hidden || window.scrollY > innerHeight) return;
+    turn = (turn + 1) % 3;
+    pins.forEach(function (p, i) { p.classList.toggle("on", i === turn); });
+    legend.forEach(function (l, i) { l.classList.toggle("on", i === turn); });
+  }, 2600);
+
+  /* --- the scroll: progress, parallax, the rail, the floating pill --- */
+  var pars = $$("[data-par]"), rail = $$(".rail a"), secs = rail.map(function (a) { return document.getElementById(a.dataset.ch); });
+  var floatBtn = $(".float"), forms = $$("form.capture"), offers = $(".offers"), ticking = false;
+  function onScroll() {
+    ticking = false;
+    var y = window.scrollY, vh = innerHeight, max = root.scrollHeight - vh;
+    root.style.setProperty("--pg", max > 0 ? (y / max).toFixed(4) : 0);
+    if (!reduce && !still && y < vh * 1.2) root.style.setProperty("--sy", y.toFixed(0));
+    if (!reduce && !still) pars.forEach(function (el) {
+      var b = el.getBoundingClientRect(); if (b.bottom < -80 || b.top > vh + 80) return;
+      el.style.setProperty("--p", ((vh - b.top) / (vh + b.height)).toFixed(3));
+    });
+    var act = -1; secs.forEach(function (s, i) { if (s && s.getBoundingClientRect().top < vh * 0.5) act = i; });
+    rail.forEach(function (a, i) { a.classList.toggle("on", i === act); });
+    if (floatBtn) {
+      var seen = forms.some(function (f) { var b = f.getBoundingClientRect(); return b.bottom > 0 && b.top < vh; });
+      var of = offers.getBoundingClientRect(), busy = of.top < vh * 0.9 && of.bottom > vh * 0.2;
+      floatBtn.classList.toggle("on", y > vh * 0.7 && !seen && !busy);
+    }
+  }
+  addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+
+  /* --- the dust: a few warm motes in the light, under the page's content --- */
+  (function () {
+    var c = $("#dust"), x = c.getContext("2d"), W, H, dpr, P = [];
+    function size() {
+      dpr = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight; c.width = W * dpr; c.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+      var n = Math.round(Math.min(30, W / 38)); P = [];
+      for (var i = 0; i < n; i++) P.push({ x: Math.random() * W, y: Math.random() * H, r: 0.6 + Math.pow(Math.random(), 3) * 3.2, z: 0.25 + Math.random() * 0.75, v: 0.06 + Math.random() * 0.22, a: Math.random() * 6.28, s: 0.004 + Math.random() * 0.012 });
+    }
+    function draw() {
+      x.clearRect(0, 0, W, H);
+      var sy = window.scrollY;
+      for (var i = 0; i < P.length; i++) {
+        var p = P[i]; p.y -= p.v; p.a += p.s; p.x += Math.sin(p.a) * 0.16;
+        var yy = ((p.y - sy * p.z * 0.22) % (H + 40) + H + 40) % (H + 40) - 20;
+        var al = (0.1 + 0.18 * (0.5 + 0.5 * Math.sin(p.a * 2.3))) * p.z;
+        var g = x.createRadialGradient(p.x, yy, 0, p.x, yy, p.r * 3.2);
+        g.addColorStop(0, "rgba(247,93,10," + al.toFixed(3) + ")"); g.addColorStop(0.45, "rgba(255,158,74," + (al * 0.5).toFixed(3) + ")"); g.addColorStop(1, "rgba(255,158,74,0)");
+        x.fillStyle = g; x.beginPath(); x.arc(p.x, yy, p.r * 3.2, 0, 6.2832); x.fill();
+      }
+      if (!reduce && !still && !document.hidden) requestAnimationFrame(draw);
+    }
+    size(); draw();
+    addEventListener("resize", function () { size(); if (reduce || still) draw(); });
+    document.addEventListener("visibilitychange", function () { if (!document.hidden && !reduce && !still) requestAnimationFrame(draw); });
+  })();
+
+  /* --- the forms. Draft: not wired to Kit yet, nothing is sent anywhere --- */
+  forms.forEach(function (form) {
+    var input = $("input", form), done = $(".done", form.parentNode), micro = $(".micro", form.parentNode);
+    input.addEventListener("input", function () { form.classList.remove("miss"); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var email = input.value.trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { form.classList.add("miss"); input.focus(); return; }
+      console.info("[draft] email capture not wired", { source: "landing" });
+      done.textContent = "The Hair Loss Kickstart Guide is on its way to " + email + ".";
+      form.hidden = true; if (micro) micro.hidden = true; done.hidden = false;
+    });
+  });
+
+  function boot() { fit(); onScroll(); var h1 = $("h1.st"); if (h1) requestAnimationFrame(function () { h1.classList.add("on"); }); }
+  boot();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fit(); onScroll(); });
+  addEventListener("load", function () { fit(); onScroll(); });
+  var rt; addEventListener("resize", function () { clearTimeout(rt); rt = setTimeout(function () { fit(); onScroll(); }, 120); });
+})();
+</script>
+<script>
+/* --- the follicle: the view travels down 1 follicle as the page scrolls, and holds still at each stop --- */
+(function () {
+  var sec = document.getElementById("follicle"); if (!sec) return;
+  var W = 1672, H = 941; // the render, in its own pixels
+  // Each stop, in fractions of the render: cam = the part in view (pcam on a phone, closer in), win = the focus window, g = how bright the papilla wakes
+  var K = [
+    { cam: [0.2, 0, 0.8, 1], pcam: [0.25, 0, 0.75, 1], win: null, g: 0 },
+    { cam: [0.3, 0.1, 0.74, 0.68], pcam: [0.38, 0.18, 0.66, 0.66], win: [0.44, 0.265, 0.605, 0.6], g: 0 },
+    { cam: [0.29, 0.44, 0.71, 0.98], pcam: [0.36, 0.48, 0.64, 0.95], win: [0.435, 0.555, 0.57, 0.875], g: 0.12 },
+    { cam: [0.3, 0.56, 0.7, 1], pcam: [0.38, 0.62, 0.62, 0.96], win: [0.448, 0.74, 0.552, 0.885], g: 1 },
+    { cam: [0, 0, 1, 1], pcam: [0.05, 0.05, 0.95, 0.98], win: null, g: 0.3 }
+  ];
+  var stage = sec.querySelector(".fl-stage"), cam = sec.querySelector(".fl-cam"), win = sec.querySelector(".fl-win"), glow = sec.querySelector(".fl-glow");
+  var steps = Array.prototype.slice.call(sec.querySelectorAll(".fl-step"));
+  var phone = window.matchMedia("(max-width: 899px)"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+  var SW = 0, SH = 0, centres = [], queued = false, current = -1;
+  function lerp(a, b, t) { return a + (b - a) * t; }
+  function smooth(t) { return t * t * (3 - 2 * t); }
+  function fit(r) { return { s: Math.min(SW / ((r[2] - r[0]) * W), SH / ((r[3] - r[1]) * H)), cx: (r[0] + r[2]) / 2 * W, cy: (r[1] + r[3]) / 2 * H }; }
+  function measure() {
+    SW = stage.clientWidth; SH = stage.clientHeight;
+    cam.style.width = W + "px"; cam.style.height = H + "px";
+    centres = steps.map(function (el) { var b = el.getBoundingClientRect(); return b.top + window.scrollY + b.height / 2; });
+    render();
+  }
+  function progress() {
+    var line = phone.matches ? window.scrollY + SH + (innerHeight - SH) / 2 : window.scrollY + innerHeight / 2, n = centres.length - 1, i = 0;
+    if (line <= centres[0]) return 0;
+    if (line >= centres[n]) return n;
+    while (line >= centres[i + 1]) i++;
+    var f = Math.min(1, Math.max(0, ((line - centres[i]) / (centres[i + 1] - centres[i]) - 0.18) / 0.64));
+    return i + (reduce.matches ? Math.round(f) : smooth(f));
+  }
+  function render() {
+    queued = false;
+    if (!SW) return;
+    var p = progress(), i = Math.min(Math.floor(p), K.length - 2), t = p - i, A = K[i], B = K[i + 1], c = phone.matches ? "pcam" : "cam";
+    var a = fit(A[c]), b = fit(B[c]);
+    var s = Math.exp(lerp(Math.log(a.s), Math.log(b.s), t)), tx = SW / 2 - lerp(a.cx, b.cx, t) * s, ty = SH / 2 - lerp(a.cy, b.cy, t) * s;
+    cam.style.transform = "translate3d(" + tx + "px," + ty + "px,0) scale(" + s + ")";
+    var wa = A.win || B.win, wb = B.win || A.win;
+    if (wa) {
+      var r = wa.map(function (v, k) { return lerp(v, wb[k], t); });
+      win.style.transform = "translate3d(" + (tx + r[0] * W * s) + "px," + (ty + r[1] * H * s) + "px,0)";
+      win.style.width = (r[2] - r[0]) * W * s + "px";
+      win.style.height = (r[3] - r[1]) * H * s + "px";
+    }
+    win.style.opacity = (A.win ? 1 - t : 0) + (B.win ? t : 0);
+    glow.style.opacity = lerp(A.g, B.g, t);
+    var n = Math.round(p);
+    if (n !== current) { current = n; steps.forEach(function (el, k) { el.classList.toggle("on", k === n); }); }
+  }
+  function queue() { if (!queued) { queued = true; requestAnimationFrame(render); } }
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", measure);
+  addEventListener("load", measure);
+  if ("ResizeObserver" in window) { var watcher = new ResizeObserver(measure); watcher.observe(sec); }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
+  measure();
+})();
+</script>
+</body>
+</html>
