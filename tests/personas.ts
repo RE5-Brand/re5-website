@@ -1,8 +1,11 @@
-// Persona check for the self-check engine. Every screen and rule from batches 1–3 has a persona here.
+// Persona check for the self-check engine. Every screen and rule has a persona here: batches 1–3 (2026-11-04) and the
+// accuracy pass (2026-12-17, Work/Phase1/Self-Check-Accuracy-Review-v1.md), including its 8 test people (A to H).
 // Run: npm run check:personas
 import { read } from "../lib/assessment/profile";
 import { kitFields } from "../lib/assessment/kit";
-import { Answers } from "../lib/assessment/types";
+import { questionsFor } from "../lib/assessment/questions";
+import { COPY, PROFILE_LINES, SCREEN_CARDS } from "../lib/assessment/copy";
+import { Answers, DriverKey } from "../lib/assessment/types";
 
 const base: Answers = {
   Q01_AGE: 32,
@@ -11,14 +14,15 @@ const base: Answers = {
   Q04_START: "slow",
   Q05_OTHER: ["none"],
   T1_HAIR: ["none"],
-  T2_SURFACE: ["none"],
-  T3_FINGERS: ["none"],
-  T4_PRODUCTS: ["none"],
+  T2_SCALP: ["none"],
+  T3_TRY: ["none"],
+  T4_TRIED: ["none"],
   T5_BODY: ["none"],
   T6_DAYS: ["none"],
   Q12_TAKE: ["none"],
   Q13_ROUTE: "natural_first",
 };
+const woman: Answers = { Q02_SEX: "F", Q03_SCALE_M: undefined as unknown as string, Q03_SCALE_F: "LW2" };
 
 let failed = 0;
 function expect(name: string, cond: boolean, detail = "") {
@@ -29,100 +33,191 @@ function expect(name: string, cond: boolean, detail = "") {
   }
 }
 
-function persona(name: string, overrides: Answers, checks: (r: ReturnType<typeof read>) => void) {
+type R = ReturnType<typeof read>;
+const loudKeys = (r: R) => r.loud.map((d) => d.key).join(",");
+const count = (r: R, k: DriverKey) => r.drivers.find((d) => d.key === k)!.ticked;
+
+function persona(name: string, overrides: Answers, checks: (r: R) => void) {
   const r = read({ ...base, ...overrides });
-  console.log(`\n${name}  →  loud: ${r.loud.map((d) => `${d.key} ${d.ticked}/${d.total}`).join(", ") || "none"}  screens: ${r.screens.join(",") || "none"}`);
+  console.log(
+    `\n${name}  →  base: ${r.base.join(",") || "none"}  loud: ${r.loud.map((d) => `${d.key} ${d.ticked}/${d.total}${d.star ? "★" : ""}`).join(", ") || "none"}  screens: ${r.screens.join(",") || "none"}`
+  );
   checks(r);
 }
 
-// 1. Classic hormonal man, Norwood III: H1, H2, H3 + H4 from the scale = 4 of 4.
-persona("1 hormonal, Norwood III", { T1_HAIR: ["H1", "H2"], T2_SURFACE: ["H3"] }, (r) => {
-  expect("hormonal is loudest at 4 of 4", r.loud[0]?.key === "hormonal" && r.loud[0].ticked === 4);
-  expect("H4 auto-ticked from the scale", r.drivers.find((d) => d.key === "hormonal")!.ticked === 4);
-  expect("hormonal profile line", r.profileLine?.startsWith("Patterned loss") === true);
-  expect("no ceiling at Norwood III", r.stage?.pastIII === false);
-  expect("stage band mid", r.stage?.band === "mid");
+// ── The review's 8 test people ───────────────────────────────────────
+
+persona("A man, Norwood III, nothing else true", {}, (r) => {
+  expect("base is hormonal + growth signalling", r.base.join(",") === "hormonal,growth_signalling");
+  expect("nothing else loud", r.loud.length === 0);
+  expect("hormonal-dominant line", r.profileLine === PROFILE_LINES.base);
+  expect("Kit driver_1 hormonal, so E0 names Tools 1 and 2", kitFields(r).driver_1 === "hormonal");
+  expect("Kit base field", kitFields(r).base === "hormonal,growth_signalling");
 });
 
-// 2. Norwood V: ceiling line; Norwood I does not tick H4.
-persona("2 Norwood V", { Q03_SCALE_M: "NW5" }, (r) => {
+persona("B man, natural only, saw palmetto: shedding slowed, nothing back", {
+  Q13_ROUTE: "natural_only",
+  T1_HAIR: ["H1"],
+  T4_TRIED: ["BRAKE"],
+}, (r) => {
+  expect("growth signalling in the base without a drug", r.base.includes("growth_signalling"));
+  expect("the brake line", r.brakeNoRegrowth);
+  expect("the brake line counts for no driver", r.loud.length === 0);
+});
+
+persona("C the same man, on finasteride", {
+  T1_HAIR: ["H1"],
+  T4_TRIED: ["BRAKE"],
+  Q12_TAKE: ["finasteride"],
+}, (r) => {
+  expect("same read as B", r.base.join(",") === "hormonal,growth_signalling" && r.loud.length === 0 && r.brakeNoRegrowth);
+});
+
+persona("D man, Norwood II, short sleep, stress, desk job, cold hands", {
+  Q03_SCALE_M: "NW2",
+  T5_BODY: ["V1"],
+  T6_DAYS: ["O3", "O4", "SIT"],
+}, (r) => {
+  expect("hormonal in the base, never outranked", r.base.includes("hormonal"));
+  expect("oxidative + vascular on top", loudKeys(r) === "oxidative,vascular");
+  expect("stress line", r.profileLine === PROFILE_LINES.stress);
+  expect("Kit driver_1 oxidative, base kept", kitFields(r).driver_1 === "oxidative" && kitFields(r).base.includes("hormonal"));
+});
+
+persona("E woman, Ludwig II, vegetarian, heavy periods", { ...woman, T5_BODY: ["N5"], T6_DAYS: ["N3"] }, (r) => {
+  expect("base is growth signalling only", r.base.join(",") === "growth_signalling");
+  expect("nutritional loud, 2 of 5", loudKeys(r) === "nutritional" && r.loud[0].total === 5);
+  expect("nutritional line", r.profileLine === PROFILE_LINES.nutritional);
+  expect("hormonal counted for women: Ludwig II ticks H2", count(r, "hormonal") === 1);
+});
+
+persona("F man let down by products: worked, then stopped", { T4_TRIED: ["S3"] }, (r) => {
+  expect("1 tick, 1 driver", count(r, "structural") === 1 && count(r, "vascular") === 0 && count(r, "scalp_surface") === 0);
+});
+
+persona("G man, Norwood I, on SARMs", { Q03_SCALE_M: "NW1", Q04_START: "none_yet", Q12_TAKE: ["anabolic"] }, (r) => {
+  expect("no base at Norwood I", r.base.length === 0);
+  expect("hormonal runs on the ★ line", loudKeys(r) === "hormonal" && r.loud[0].star && r.loud[0].ticked === 1);
+  expect("anabolic card", r.anabolic);
+  expect("hormonal line", r.profileLine === PROFILE_LINES.hormonal);
+  expect("no medicine in Kit", !/anabolic|steroid|SARM/i.test(JSON.stringify(kitFields(r))));
+});
+
+persona("H man, Norwood II, seborrheic scalp", {
+  Q03_SCALE_M: "NW2",
+  T2_SCALP: ["SS1", "SS2", "I1", "I4"],
+  T4_TRIED: ["STING"],
+}, (r) => {
+  expect("scalp surface 3, inflammatory 3", count(r, "scalp_surface") === 3 && count(r, "inflammatory") === 3);
+  expect("scalp surface first by the guide's order", loudKeys(r) === "scalp_surface,inflammatory");
+  expect("the surface comes first", r.profileLine === PROFILE_LINES.inflammatory);
+});
+
+// ── The rules ────────────────────────────────────────────────────────
+
+persona("1 Norwood V", { Q03_SCALE_M: "NW5" }, (r) => {
   expect("past III", r.stage?.pastIII === true);
   expect("band late", r.stage?.band === "late");
 });
-persona("2b Norwood I", { Q03_SCALE_M: "NW1", T1_HAIR: ["H1"] }, (r) => {
-  expect("H4 not ticked at Norwood I", r.drivers.find((d) => d.key === "hormonal")!.ticked === 1);
+
+persona("2 not sure of the scale, slow loss", { Q03_SCALE_M: "unsure" }, (r) => {
+  expect("no stage", r.stage === null);
+  expect("base from slow loss", r.base.includes("hormonal"));
+  expect("Kit stage unsure", kitFields(r).stage === "unsure");
+});
+persona("2b not sure of the scale, no loss yet", { Q03_SCALE_M: "unsure", Q04_START: "none_yet" }, (r) => {
+  expect("no base", r.base.length === 0);
 });
 
-// 3. Smoker who drinks and sits still: O2 once, V4 once.
-persona("3 smoke + drink + sedentary", { T6_DAYS: ["SMOKE", "DRINK", "SIT"] }, (r) => {
-  const o = r.drivers.find((d) => d.key === "oxidative")!;
-  const v = r.drivers.find((d) => d.key === "vascular")!;
-  expect("oxidative counts O2 once", o.ticked === 1, `got ${o.ticked}`);
-  expect("vascular counts V4 once", v.ticked === 1, `got ${v.ticked}`);
+persona("3 smoke + drink + sit", { T6_DAYS: ["SMOKE", "DRINK", "SIT"] }, (r) => {
+  expect("oxidative counts O2 once", count(r, "oxidative") === 1);
+  expect("vascular counts V4 once", count(r, "vascular") === 1);
 });
 
-// 4. Products sting: counts for inflammatory and scalp surface.
-persona("4 products sting", { T4_PRODUCTS: ["STING", "SS3"], T2_SURFACE: ["I1"] }, (r) => {
-  expect("inflammatory 2", r.drivers.find((d) => d.key === "inflammatory")!.ticked === 2);
-  expect("scalp surface 2", r.drivers.find((d) => d.key === "scalp_surface")!.ticked === 2);
-  expect("ranked by share: scalp surface (2/3) above inflammatory (2/4)", r.loud[0]?.key === "scalp_surface" && r.loud[1]?.key === "inflammatory");
+persona("4 crown barely moves: structural and vascular", { T3_TRY: ["CROWN", "S2"] }, (r) => {
+  expect("structural 2", count(r, "structural") === 2);
+  expect("vascular 1", count(r, "vascular") === 1);
+  expect("structural loud", loudKeys(r) === "structural");
+  expect("combination line on a base", r.profileLine === PROFILE_LINES.combination);
 });
 
-// 5. Stress pair: oxidative + vascular in the top 2.
-persona("5 stress pair", { Q03_SCALE_M: "NW1", T6_DAYS: ["O3", "O4", "SMOKE"], T5_BODY: ["V1"] }, (r) => {
-  expect("oxidative and vascular loud", r.loud.map((d) => d.key).includes("oxidative") && r.loud.map((d) => d.key).includes("vascular"));
-  expect("stress line", r.profileLine?.startsWith("Loss that tracks") === true);
-});
-
-// 6. A tie for second shows 3.
-persona("6 tie of 3", {
+persona("5 a tie for second shows 3", {
   Q03_SCALE_M: "NW1",
+  Q04_START: "none_yet",
   T1_HAIR: ["N1", "O1"],
-  T5_BODY: ["N2", "N3"],
-  T6_DAYS: ["O3", "O4", "N4"],
-  T3_FINGERS: ["S1", "S2", "S4"],
+  T5_BODY: ["N4"],
+  T6_DAYS: ["O3", "O4", "N3"],
+  T3_TRY: ["CROWN", "S2", "S4"],
 }, (r) => {
-  // nutritional 4/4, oxidative 3/4, structural 3/4 → tie for second on count and share
   expect("3 shown", r.loud.length === 3, `got ${r.loud.length}`);
-  expect("nutritional first", r.loud[0]?.key === "nutritional");
-  expect("oxidative before structural by guide order", r.loud[1]?.key === "oxidative" && r.loud[2]?.key === "structural");
+  expect("guide order: nutritional, oxidative, structural", loudKeys(r) === "nutritional,oxidative,structural", loudKeys(r));
 });
 
-// 7. Quiet: nothing reaches 2.
-persona("7 quiet", { Q03_SCALE_M: "NW1", T1_HAIR: ["O1"] }, (r) => {
-  expect("no loud drivers", r.loud.length === 0);
+persona("6 a ★ line ranks first", { T5_BODY: ["N2", "V1"], T6_DAYS: ["O3", "O4", "SIT"] }, (r) => {
+  expect("nutritional first on 1 ★ tick", r.loud[0]?.key === "nutritional" && r.loud[0].ticked === 1);
+  expect("then oxidative, vascular tied with it", loudKeys(r) === "nutritional,oxidative,vascular", loudKeys(r));
+  expect("nutritional line", r.profileLine === PROFILE_LINES.nutritional);
+});
+
+persona("7 quiet: no loss yet, nothing loud", { Q03_SCALE_M: "NW1", Q04_START: "none_yet", T1_HAIR: ["O1"] }, (r) => {
+  expect("no base, no loud", r.base.length === 0 && r.loud.length === 0);
   expect("no profile line", r.profileLine === null);
+  expect("Kit gets no drivers", kitFields(r).driver_1 === "" && kitFields(r).base === "");
 });
 
-// 8. Scarring: other type, no drivers to Kit.
-persona("8 scarring", { Q05_OTHER: ["scar"], T1_HAIR: ["H1", "H2"] }, (r) => {
+persona("8 woman, Ludwig I, PCOS signs", { ...woman, Q03_SCALE_F: "LW1", T5_BODY: ["H4"] }, (r) => {
+  expect("hormonal 2 of 5, ★", count(r, "hormonal") === 2 && r.loud[0]?.key === "hormonal" && r.loud[0].star);
+  expect("hormonal line", r.profileLine === PROFILE_LINES.hormonal);
+});
+
+persona("9 woman on HRT: no hormonal tick", { ...woman, Q12_TAKE: ["hormone"] }, (r) => {
+  expect("hormonal is the Ludwig line only", count(r, "hormonal") === 1);
+  expect("no testosterone card", !r.testosterone && !r.anabolic);
+});
+
+persona("10 woman, nothing loud", { ...woman }, (r) => {
+  expect("base growth signalling, no profile line", r.base.join(",") === "growth_signalling" && r.profileLine === null);
+  expect("Kit: no driver, base kept", kitFields(r).driver_1 === "" && kitFields(r).base === "growth_signalling");
+});
+
+persona("11 women's lines never count for a man", { T5_BODY: ["N5", "H4", "H5"] }, (r) => {
+  expect("nothing counted", count(r, "nutritional") === 0 && count(r, "hormonal") === 0);
+});
+
+persona("12 the early shed", { T4_TRIED: ["SHED_FIRST"] }, (r) => {
+  expect("early shed line, no driver", r.shedAtFirst && r.loud.length === 0);
+});
+
+persona("13 scarring, beside the drivers (his note, 2026-12-17)", { Q05_OTHER: ["scar"], T1_HAIR: ["H1"] }, (r) => {
   expect("other type", r.otherType && r.screens[0] === "scar");
-  expect("Kit gets no drivers", kitFields(r).driver_1 === "" && kitFields(r).screen === "scar");
+  expect("the base is still read", r.base.includes("hormonal") && r.base.includes("growth_signalling"));
+  expect("Kit gets the drivers, the base and the screen", kitFields(r).driver_1 === "hormonal" && kitFields(r).base === "hormonal,growth_signalling" && kitFields(r).screen === "scar");
 });
 
-// 9. Patches + pulling.
-persona("9 patches and pulling", { Q05_OTHER: ["patch", "pull"] }, (r) => {
+persona("13b his own run: Norwood II, ticked pulling by mistake", { Q05_OTHER: ["pull"], T2_SCALP: ["SS1", "SS2"] }, (r) => {
+  expect("the drivers still show", r.base.length === 2 && r.loud[0]?.key === "scalp_surface");
+  expect("pulling shows beside them", r.otherType && r.screens.join(",") === "pull");
+  expect("Kit sends the driver", kitFields(r).driver_1 === "scalp_surface" && kitFields(r).screen === "pull");
+});
+
+persona("14 patches and pulling", { Q05_OTHER: ["patch", "pull"] }, (r) => {
   expect("both screens", r.screens.join(",") === "patch,pull");
 });
 
-// 10. Pure sudden shed is another type; slow-then-shed is not.
-persona("10 sudden shed", { Q04_START: "sudden" }, (r) => {
+persona("15 sudden shed", { Q04_START: "sudden" }, (r) => {
   expect("shed screen, other type", r.otherType && r.screens.includes("shed"));
 });
-persona("10b slow then shed", { Q04_START: "slow_then_shed", T1_HAIR: ["H1", "H2"] }, (r) => {
+persona("15b slow then shed", { Q04_START: "slow_then_shed" }, (r) => {
   expect("not other type", !r.otherType);
   expect("overlap line", r.shedOnPattern);
-  expect("drivers still read", r.loud[0]?.key === "hormonal");
+  expect("base still read", r.base.includes("hormonal"));
 });
 
-// 11. Under 18.
-persona("11 under 18", { Q01_AGE: 16 }, (r) => {
+persona("16 under 18", { Q01_AGE: 16 }, (r) => {
   expect("under 18", r.under18);
 });
 
-// 12. Medicines: He Shou Wu line, testosterone, booster; none of it in Kit.
-persona("12 finasteride + testosterone + booster", {
-  T1_HAIR: ["H1", "H2"],
+persona("17 finasteride + spironolactone + testosterone + booster", {
   Q12_TAKE: ["finasteride", "spironolactone", "testosterone", "booster"],
 }, (r) => {
   expect("HSW drugs listed", r.hswDrugs.join(",") === "finasteride,spironolactone");
@@ -131,27 +226,33 @@ persona("12 finasteride + testosterone + booster", {
   expect("no medicine in Kit", !/finasteride|spironolactone|testosterone|booster/.test(f), f);
 });
 
-// 13. Woman, Ludwig II, nutritional-dominant; no ceiling line for Ludwig.
-persona("13 woman, Ludwig II", {
-  Q02_SEX: "F",
-  Q03_SCALE_M: undefined as unknown as string,
-  Q03_SCALE_F: "LW2",
-  T1_HAIR: ["N1"],
-  T5_BODY: ["N2", "N3"],
-}, (r) => {
+persona("18 woman, Ludwig II, stage read", { ...woman }, (r) => {
   expect("Ludwig II read", r.stage?.scale === "Ludwig" && r.stage.level === "II" && r.stage.band === "mid");
   expect("no ceiling for Ludwig", r.stage?.pastIII === false);
-  expect("nutritional loudest", r.loud[0]?.key === "nutritional");
-  expect("nutritional line", r.profileLine?.startsWith("Diffuse thinning") === true);
-  expect("H4 ticked from Ludwig II", r.drivers.find((d) => d.key === "hormonal")!.ticked === 1);
 });
 
-// 14. Not sure of the scale: no stage, no H4.
-persona("14 scale unsure", { Q03_SCALE_M: "unsure", T1_HAIR: ["H1"] }, (r) => {
-  expect("no stage", r.stage === null);
-  expect("hormonal 1", r.drivers.find((d) => d.key === "hormonal")!.ticked === 1);
-  expect("Kit stage unsure", kitFields(r).stage === "unsure");
-});
+// ── The screens each reader sees ─────────────────────────────────────
+
+const tickLines = (sex: "M" | "F") =>
+  questionsFor(sex)
+    .filter((q) => q.part === 2)
+    .reduce((n, q) => n + q.options!.filter((o) => !o.none).length, 0);
+console.log("\nscreens");
+expect("13 screens for a man", questionsFor("M").length === 13);
+expect("the last check is the last screen", questionsFor("M").at(-1)!.id === "Q05_OTHER" && questionsFor("F").at(-1)!.id === "Q05_OTHER");
+expect("Part 1 has 4 screens", questionsFor("M").filter((q) => q.part === 1).length === 4);
+expect("a man sees 26 lines", tickLines("M") === 26, `got ${tickLines("M")}`);
+expect("a woman sees 29 lines", tickLines("F") === 29, `got ${tickLines("F")}`);
+expect("growth signalling has no lines", read(base).drivers.find((d) => d.key === "growth_signalling")!.total === 0);
+
+// ── His second notes (2026-12-17): no chapter or tool numbers on the reader's page, no founding 20 ────────
+
+console.log("\nwhat the reader reads");
+const shown = JSON.stringify({ COPY: { ...COPY, start2: COPY.start2("x"), baseBody: COPY.baseBody(2) }, SCREEN_CARDS, q: questionsFor("M").concat(questionsFor("F")) });
+expect("no chapter numbers", !/chapter \d|chapters? \$\{|ch\. ?\d/i.test(shown), (shown.match(/.{30}chapter \d.{20}/i) ?? [""])[0]);
+expect("no tool numbers", !/Tools? \d/.test(shown), (shown.match(/.{30}Tools? \d.{20}/) ?? [""])[0]);
+expect("no founding 20", !/founding/i.test(shown));
+expect("every multi screen keeps a None line", questionsFor("F").filter((q) => q.kind === "multi").every((q) => q.options!.some((o) => o.none)));
 
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

@@ -1,17 +1,10 @@
 import { DriverKey, ScreenKey } from "./types";
 
 // Every reader-facing line on the result page. Source: Work/Phase1/Self-Check-Batch2-Result-v1.md and
-// Self-Check-Batch3-Frame-v1.md, as ruled 2026-11-04. [GUIDE] lines are from The Hair Loss Kickstart Guide v1.8 and
+// Self-Check-Batch3-Frame-v1.md, as ruled 2026-11-04. [GUIDE] lines are from The Hair Loss Kickstart Guide and
 // must stay in step with it; change them there first.
-
-/** The guide's chapter numbers, in one place. Text v1.9 (2026-11-04, 12 chapters); if the chapters move again, change
- *  this map only. v1.8 was: types 6, system 7, upClose 8, find 9, tools 10, week 13, drugs 5. */
-export const GUIDE = {
-  version: "v1.9",
-  chapters: 12,
-  ch: { photos: 2, types: 3, system: 4, changes: 5, upClose: 6, find: 7, tools: 8, week: 9, drugs: 10, masterclass: 12 },
-};
-const ch = GUIDE.ch;
+// 2026-12-17, his second notes: no chapter numbers and no tool numbers anywhere the reader sees (they don't know the
+// guide yet); the tools by name. The founding 20 leaves the result page; the end sells the Masterclass and Book 3.
 
 export const DRIVER_NAMES: Record<DriverKey, string> = {
   hormonal: "Hormonal",
@@ -36,7 +29,7 @@ export const DRIVER_LINES: Record<DriverKey, string> = {
   scalp_surface: "Oil, pH, the yeast and the barrier. Decides whether your scalp accepts or rejects what you put on it",
 };
 
-/** [GUIDE] the tool titles (v1.9 ch 8). */
+/** [GUIDE] the tool titles (v1.11). The numbers are keys only; the reader sees the names. */
 export const TOOLS: Record<number, string> = {
   1: "Saw palmetto, CO₂ extract",
   2: "He Shou Wu, processed 制何首烏",
@@ -52,7 +45,7 @@ export const TOOLS: Record<number, string> = {
   12: "Lower the alcohol, drop the smoking",
 };
 
-/** [GUIDE] the tick-list chapter (v1.9 ch 7), "Now turn to your loudest driver". */
+/** [GUIDE] "Now turn to your loudest driver": the tools for each driver, by key into TOOLS. */
 export const DRIVER_TOOLS: Record<DriverKey, number[]> = {
   hormonal: [1, 2],
   nutritional: [3, 4],
@@ -64,15 +57,15 @@ export const DRIVER_TOOLS: Record<DriverKey, number[]> = {
   structural: [11],
 };
 
-/** The 4 drivers with a page each (v1.9 ch 6). */
-export const UP_CLOSE: DriverKey[] = ["hormonal", "nutritional", "scalp_surface", "growth_signalling"];
-
-/** [GUIDE] the tick-list chapter (v1.9 ch 7), "Read your profile". */
+/** [GUIDE] the tick-list chapter (v1.9 ch 7), "Read your profile", as Find-Your-Drivers_v1.md carries it from the
+ *  accuracy pass of 2026-12-17: hormonal and nutritional lost the lines that left the list (oily scalp, fatigue), and
+ *  "base" is new, for pattern loss with no other driver loud. */
 export const PROFILE_LINES = {
   stress: "Loss that tracks life events and bad sleep: stress-dominant, which is the oxidative and vascular pair.",
-  hormonal: "Patterned loss, family history, oily scalp: hormonal-dominant, often the best responders.",
+  base: "Pattern loss with nothing else loud: hormonal-dominant, often the best responders.",
+  hormonal: "Patterned loss and family history: hormonal-dominant, often the best responders.",
   inflammatory: "Reactive scalp, itch, products that sting: inflammatory-dominant, and the surface comes first.",
-  nutritional: "Diffuse thinning with fatigue: nutritional-dominant, and the blood test comes first.",
+  nutritional: "Thinning all over, with a plate or a blood test that points to a shortage: nutritional-dominant, and the blood test comes first.",
   combination: "Some combination: most people. The plan has to hit your top 2 or 3 at once.",
 };
 
@@ -100,12 +93,13 @@ export const SCREEN_ORDER: ScreenKey[] = ["scar", "patch", "pull", "shed"];
 
 export const COPY = {
   title: "Your drivers.",
-  titleWord: "drivers",
-  subtitle: `What you ticked, read the way chapter ${ch.find} reads it.`,
+  // [NEW 2026-12-17] the list is no longer the guide's chapter 7 list word for word, so the subtitle no longer says so.
+  subtitle: "What you ticked, and what it points to.",
 
-  otherTitle: "You might have a different type of hair loss.",
+  // [NEW 2026-12-17] his note: a possible other type shows beside the drivers, never in their place.
+  otherLabel: "Possibly also",
   otherBody:
-    "This self-check and the guide are built for pattern loss. If one of these fits you better, make the appointment first.",
+    "Your answers also fit another kind of hair loss. Your drivers below are for the pattern loss; take this step first.",
   shedOnPattern:
     "A shed can land on top of pattern loss, and the timing tells them apart. Your drivers below are for the pattern loss underneath.",
 
@@ -113,52 +107,109 @@ export const COPY = {
     "You’re under 18. The tools in the guide carry adult doses, so take none of them yet. Show this page to a parent and see a doctor together. Your drivers below are still worth knowing.",
   under18Other:
     "You’re under 18. The tools in the guide carry adult doses, so take none of them yet. Show this page to a parent and see a doctor together.",
+  testosteroneLabel: "Prescribed testosterone",
   testosterone:
     "Keep taking it as prescribed. Take the hair question to your prescriber. Testosterone becomes DHT in the scalp, so they need to know.",
   booster:
     "Tongkat ali, fadogia and boron are sold to raise testosterone. More testosterone is more for the scalp to turn into DHT, so every route in RE5 leaves them out.",
 
+  // [NEW 2026-12-17] the base, the ★ lines, the brake and the early shed (accuracy pass, for his red pen).
+  anabolicLabel: "Steroids, SARMs or a DHT product",
+  anabolic:
+    "They put more androgen in front of the follicle, and DHT is what a sensitive follicle reads as an instruction to make less. So hormonal counts as running in you, whatever else you ticked.",
+  baseLabel: "Running in all pattern loss",
+  baseBody: (n: number) =>
+    n > 1
+      ? "You don’t tick for these 2. They run in everyone with pattern loss, and the core covers both. Your profile is what runs on top of them."
+      : "You don’t tick for this one. It runs in everyone with pattern loss, and the core covers it. Your profile is what runs on top of it.",
+  brake:
+    "You said something slowed your shedding, but nothing has grown back. A brake stops the loss. It does not press this switch. Your brake is working, and the switch is next.",
+  shedAtFirstLabel: "The early shed",
+  shedAtFirst:
+    "A shed at the start that scared you off was, more often than not, the cycle resetting rather than the product failing.",
+  starNote: "1 line you ticked runs this driver on its own.",
+  quietBase:
+    "Beyond the base, none of your drivers reached 2 ticks, so nothing else is loud in you right now. That can change. Do this self-check again in 6 months.",
+
   loudLabel: "Your loudest drivers",
+  loudOnBase: "Your loudest, on top of the base",
   ticked: (n: number, of: number) => `${n} of ${of} ticked`,
-  inYourGuide: "In your guide:",
-  chapter8: `Chapter ${ch.upClose} has a page on it.`,
-  everyone: "Everyone: Tool 12 · Lower the alcohol, drop the smoking.",
+  toolsFor: "Tools for it",
+  everyoneLabel: "For everyone",
+  everyoneTool: 12,
   hsw: (drug: string) =>
-    `You take ${drug}. He Shou Wu is never taken alongside finasteride, dutasteride or spironolactone. Read Tool 1.`,
+    `You take ${drug}. He Shou Wu is never taken alongside finasteride, dutasteride or spironolactone, so leave it out.`,
 
   quiet:
     "None of your drivers reached 2 ticks, so nothing on this list is loud in you right now. That can change. Take your day-1 photos, date them, and do this self-check again in 6 months.",
 
   stageNote: "Mark yours and date it.",
   ceiling:
-    `1 honest line about it now: the natural route’s ceiling sits around Norwood III. Past that, the drugs come into the conversation. Chapter ${ch.drugs} has the 3 drugs.`,
+    "1 honest line about it now: the natural route’s ceiling sits around Norwood III. Past that, the drugs come into the conversation, and the guide covers all 3.",
 
   guideOnWay: (email: string) => `The Hair Loss Kickstart Guide is on its way to ${email}.`,
-  shortcutTitle: "Short on time? 3 steps.",
-  step1: `Do the tick-list in chapter ${ch.find}.`,
-  step1Done: "Done: you just did it online.",
-  step2: (tools: string) => `Read the 2 pages in chapter ${ch.tools} for your loudest driver: ${tools}.`,
-  step2Other: `Read chapter ${ch.types} first. It has all 4 types and the tell for each.`,
-  step2Quiet: `Read chapter ${ch.system} for the 8 drivers, and chapter ${ch.types} to find yourself on the scale.`,
-  step3: `Take your day-1 photos, then look at chapter ${ch.week} to see what a full week looks like.`,
+  // [NEW 2026-12-17] his note: say what the guide holds, never where to look in it. From the guide's chapters.
+  guideInside: [
+    "Your drivers, up close: what each one does at the follicle",
+    "The natural tools, 1 page each: the form to buy, the dose, the time of day",
+    "5 types of hair loss, and how to tell yours apart",
+    "A full week, laid out, and what changes when",
+    "The drugs and the peptides, straight",
+    "My own photos, dated",
+  ],
+  startTitle: "Your first 3 steps",
+  start1: "Find your drivers",
+  start1Done: "Done",
+  start2: (tools: string) => `Start with the tools for your loudest driver: ${tools}.`,
+  start2Other: "Take the step in the box at the top first.",
+  start2Quiet: "Read about the 8 drivers in your guide, and find yourself on the scale.",
+  start3: "Take your day-1 photos and date them. Then follow the week in your guide.",
 
+  // [NEW 2026-12-17] his note: the end of the page sells the Masterclass and Book 3, not the founding 20.
+  // Prices: the working prices of GTM G4 and G5 (MASTER-ARCHITECT §11), shown for his confirmation.
+  offerEyebrow: "Go further",
   offerTitle: "Your profile is the first half of a plan.",
-  offerBody:
-    "The route built for your whole profile, with the order to add things in and the gates between them, is the first thing the RE5 Masterclass gives you.",
-  foundingTitle: "The founding 100.",
-  foundingBody:
-    "The first 100 members lock their price for life, and in return they are the first case studies: dated photos, read on the call, anonymised. Cancel any time.",
-  waitlistButton: "Join the waitlist",
-  waitlistNote: "The Masterclass opens to the waitlist first.",
+  offerBody: "The guide gives you the tools. The order to add them in, for your profile, is in these 2.",
+  masterclass: {
+    tag: "Built from your drivers",
+    name: "The RE5 Masterclass",
+    lines: [
+      "Your plan, built from your profile",
+      "A daily tick list from that plan",
+      "17 video lessons, 7 to 10 minutes each",
+      "A buying guide: the product to buy for each tool",
+      "Track your progress",
+    ],
+    price: "$29",
+    per: "a month",
+    priceNote: "or $199 a year · cancel any time",
+    button: "Join the Masterclass waitlist",
+  },
+  book3: {
+    tag: "The book",
+    name: "The RE5 All Natural Protocol",
+    lines: [
+      "The whole protocol, in 1 book",
+      "39 single-ingredient tools, filed by phase",
+      "Your morning and evening stacks",
+      "Tool cards, protocol sheets and a buying guide",
+    ],
+    price: "$47",
+    per: "one-off",
+    priceNote: "30-day refund",
+    button: "Notify me when it opens",
+  },
+  offerNote: "Neither is open yet. The waitlist hears first, by email.",
   waitlistDoneTitle: "You’re on the list.",
-  waitlistDoneBody: "When the RE5 Masterclass opens, the waitlist hears first, by email.",
+  waitlistDoneBody: (what: string) => `When ${what.replace(/^The /, "the ")} opens, you hear first, by email.`,
 
   footer:
     "This is a self-check: a read of what you ticked, never a diagnosis. If anything here worries you, a dermatologist is the right next step.",
 };
 
-/** "Tools 1 and 2" or "Tool 5", for the shortcut box. */
-export function toolsPhrase(nums: number[]): string {
-  if (nums.length === 1) return `Tool ${nums[0]}`;
-  return `Tools ${nums.slice(0, -1).join(", ")} and ${nums[nums.length - 1]}`;
+/** "Saw palmetto, CO₂ extract and He Shou Wu, processed 制何首烏": the tool names, no numbers. */
+export function toolNames(nums: number[]): string {
+  const names = nums.map((n) => TOOLS[n].replace(/^The /, "the "));
+  if (names.length === 1) return names[0];
+  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
 }

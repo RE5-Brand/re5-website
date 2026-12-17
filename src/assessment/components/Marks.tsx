@@ -24,16 +24,9 @@ export function SunPoint() {
   return <span className="sunpt" aria-hidden="true" />;
 }
 
-/** One word per headline in Bodoni Moda, upright (BRAND-BIBLE §8). */
-export function Headline({ text, word, as = "h1" }: { text: string; word: string; as?: "h1" | "h2" }) {
-  const i = text.indexOf(word);
+/** A headline: plain text in 1 font. */
+export function Headline({ text, as = "h1" }: { text: string; as?: "h1" | "h2" }) {
+  // 1 font in a title, no serif or italic keyword (BRAND-BIBLE v3.4, and his note of 2026-12-17).
   const Tag = as;
-  if (i < 0) return <Tag className="headline">{text}</Tag>;
-  return (
-    <Tag className="headline">
-      {text.slice(0, i)}
-      <span className="kw">{word}</span>
-      {text.slice(i + word.length)}
-    </Tag>
-  );
+  return <Tag className="headline">{text}</Tag>;
 }

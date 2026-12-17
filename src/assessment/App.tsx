@@ -90,27 +90,29 @@ export function App() {
   );
 
   const current = screen.type === "question" ? questions[screen.index] : null;
-  const onSolar = screen.type === "landing";
+  // 2026-12-17, his second notes: every screen on a light ground; the Solar field is gone from the opening.
+  const onLanding = screen.type === "landing";
 
   return (
-    <div className={onSolar ? "surface surface-solar" : "surface surface-paper"}>
+    <div className={`surface surface-light ${onLanding ? "on-landing" : ""} ${screen.type === "result" ? "on-result" : ""}`}>
       <nav className="top-nav">
         <a href="/" className="nav-mark" aria-label="SŮNH">
-          <Wordmark white={onSolar} />
+          <Wordmark />
         </a>
-        {onSolar && <span className="nav-line">Hair, re-engineered.</span>}
+        {onLanding && <span className="nav-line">Hair, re-engineered.</span>}
       </nav>
 
-      {screen.type !== "result" && (
+      {onLanding && (
+        <Landing
+          onStart={() => {
+            trackEvent("selfcheck_started");
+            setScreen({ type: "question", index: 0 });
+          }}
+        />
+      )}
+
+      {screen.type !== "result" && !onLanding && (
       <main className="shell">
-        {screen.type === "landing" && (
-          <Landing
-            onStart={() => {
-              trackEvent("selfcheck_started");
-              setScreen({ type: "question", index: 0 });
-            }}
-          />
-        )}
 
         {current && screen.type === "question" && (
           <>

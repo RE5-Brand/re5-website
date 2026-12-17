@@ -1,21 +1,20 @@
 import React from "react";
-import { GUIDE } from "../../../lib/assessment/copy";
 
 // Batch 3 §3–4, as ruled 2026-11-04.
 const CHECKPOINTS = {
   1: {
     done: "Part 1 done.",
-    summary: "You’ve marked your stage and ruled the other types in or out.",
+    summary: "You’ve marked your stage and how it started.",
     next: "Next · Tick what’s true.",
     body:
-      `6 screens, about 2 minutes. These are the statements from chapter ${GUIDE.ch.find} of the guide. Tick every one that’s true for you. “None of these” is a fine answer.`,
+      `6 screens, about 2 minutes. 1 asks you to try something with your fingers. Tick every one that’s true for you. “None of these” is a fine answer.`,
   },
   2: {
     done: "Part 2 done.",
     summary: "Your drivers are counted.",
-    next: "Last · What you take.",
+    next: "Last · 3 questions.",
     body:
-      "2 screens, under a minute. What you take now changes what your result can safely tell you. It stays on this page and is never stored.",
+      "About a minute. What you take now changes what your result can safely tell you, and it is never stored. The last screen has photos.",
   },
 };
 

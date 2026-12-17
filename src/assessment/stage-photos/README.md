@@ -2,7 +2,7 @@
 
 Drop a photo here with one of these names and the scale screen shows it above that stage's caption.
 No code change needed: the app picks up whatever is in this folder at build time. Until a file exists, the stage
-shows its text caption only.
+shows its drawing from ../stage-drawings (2026-12-17). `scalp-test` is a name too: a photo of the scalp test replaces its drawing.
 
 norwood-1 … norwood-7  (.jpg, .png or .webp)
 ludwig-0 (no loss yet), ludwig-1, ludwig-2, ludwig-3
