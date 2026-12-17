@@ -406,8 +406,6 @@ a { color: inherit; }
 .surface-light .scale-card.selected { background: var(--sun-tint); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--sun); }
 .surface-light .option.selected .box { background: var(--sun); box-shadow: none; }
 .surface-light .option.selected .box::after { border-color: #fff; }
-.surface-light .option-none { color: var(--soft-ink); }
-.surface-light .option-none.selected { color: var(--ink); }
 .surface-light .multi-actions .pill { min-width: 160px; }
 .surface-light .scale-photo { width: 74%; margin: 0 auto 6px; display: block; }
 .surface-light .option-photo { height: auto; aspect-ratio: auto; object-fit: contain; max-height: 260px; background: #f3ede4; }
@@ -554,3 +552,11 @@ a { color: inherit; }
 .product .joined { font-size: 15px; padding: 12px 14px; border-radius: 12px; background: var(--sun-tint); width: 100%; }
 .surface-light .footer-line { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .hero-scan::after { animation: none; opacity: 0; } }
+
+/* 2026-12-17, his third notes: tool chips can carry a short gate note (He Shou Wu) */
+.chip-note { display: block; font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.04em; text-transform: uppercase; color: #b9450a; margin-top: 3px; }
+/* the chips sit inside a stepper <li>, so undo the stepper's own li rules (flex row, padding, the joining line) */
+.stepper .start-tools { display: flex; flex-direction: column; gap: 6px; margin: 10px 0 2px; }
+.stepper .start-tools .tool-chip { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 12px; font-size: 14.5px; }
+.stepper .start-tools .tool-chip::after { content: none; }
+.start-tools .tool-chip small { font-family: var(--f-mono); font-size: 9.5px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--soft-ink); }

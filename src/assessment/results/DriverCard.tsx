@@ -1,9 +1,9 @@
 import React from "react";
 import { DriverRead } from "../../../lib/assessment/types";
-import { COPY, DRIVER_LINES, DRIVER_NAMES, DRIVER_TOOLS, TOOLS } from "../../../lib/assessment/copy";
+import { COPY, DRIVER_DETAIL, DRIVER_NAMES, DRIVER_TOOLS, GATED_TOOLS, TOOLS } from "../../../lib/assessment/copy";
 
 // 2026-12-17, his second notes: a light card, the count as a small ring, the tools by name with no number and no
-// chapter. 1 line on what the driver does, then what to use.
+// chapter. 2 or 3 sentences on what the driver does (his third note), then what to use; a gated tool carries its gate.
 
 interface Props {
   driver: DriverRead;
@@ -50,13 +50,14 @@ export function DriverCard({ driver, hswDrugs, brake }: Props) {
           </div>
         </div>
       </header>
-      <p className="driver-line">{DRIVER_LINES[driver.key]}.</p>
+      <p className="driver-line">{DRIVER_DETAIL[driver.key]}</p>
       {brake && driver.key === "growth_signalling" && <p className="note">{COPY.brake}</p>}
       <div className="label">{COPY.toolsFor}</div>
       <ul className="tool-chips">
         {tools.map((n) => (
           <li key={n} className={n === 2 && showHsw ? "tool-chip tool-out" : "tool-chip"}>
             {TOOLS[n]}
+            {GATED_TOOLS[n] && !(n === 2 && showHsw) && <span className="chip-note">{GATED_TOOLS[n]}</span>}
           </li>
         ))}
       </ul>

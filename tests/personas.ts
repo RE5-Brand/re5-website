@@ -4,7 +4,7 @@
 import { read } from "../lib/assessment/profile";
 import { kitFields } from "../lib/assessment/kit";
 import { questionsFor } from "../lib/assessment/questions";
-import { COPY, PROFILE_LINES, SCREEN_CARDS } from "../lib/assessment/copy";
+import { COPY, DRIVER_DETAIL, DRIVER_TOOLS, GATED_TOOLS, PROFILE_LINES, SCREEN_CARDS, TOOLS } from "../lib/assessment/copy";
 import { Answers, DriverKey } from "../lib/assessment/types";
 
 const base: Answers = {
@@ -248,11 +248,22 @@ expect("growth signalling has no lines", read(base).drivers.find((d) => d.key ==
 // ── His second notes (2026-12-17): no chapter or tool numbers on the reader's page, no founding 20 ────────
 
 console.log("\nwhat the reader reads");
-const shown = JSON.stringify({ COPY: { ...COPY, start2: COPY.start2("x"), baseBody: COPY.baseBody(2) }, SCREEN_CARDS, q: questionsFor("M").concat(questionsFor("F")) });
+const shown = JSON.stringify({ COPY: { ...COPY, baseBody: COPY.baseBody(2) }, DRIVER_DETAIL, SCREEN_CARDS, q: questionsFor("M").concat(questionsFor("F")) });
 expect("no chapter numbers", !/chapter \d|chapters? \$\{|ch\. ?\d/i.test(shown), (shown.match(/.{30}chapter \d.{20}/i) ?? [""])[0]);
 expect("no tool numbers", !/Tools? \d/.test(shown), (shown.match(/.{30}Tools? \d.{20}/) ?? [""])[0]);
 expect("no founding 20", !/founding/i.test(shown));
 expect("every multi screen keeps a None line", questionsFor("F").filter((q) => q.kind === "multi").every((q) => q.options!.some((o) => o.none)));
+
+
+// ── His third notes (2026-12-17) ────────
+console.log("\nhis third notes");
+const sentences = (t: string) => t.split(/(?<=[.!?])\s+/).filter(Boolean).length;
+expect("every driver explained in 2 or 3 sentences", Object.values(DRIVER_DETAIL).every((t) => sentences(t) >= 2 && sentences(t) <= 3),
+  Object.entries(DRIVER_DETAIL).filter(([, t]) => sentences(t) < 2 || sentences(t) > 3).map(([k]) => k).join(", "));
+expect("He Shou Wu is gated, so never a first step", Boolean(GATED_TOOLS[2]) && TOOLS[2].startsWith("He Shou Wu"));
+expect("every driver has an ungated first tool", Object.values(DRIVER_TOOLS).every((ns) => ns.some((n) => !GATED_TOOLS[n])));
+expect("no alcohol-free-days line", !/alcohol-free/i.test(shown));
+expect("the drink line says 3 or more days", questionsFor("M").some((q) => q.options?.some((o) => o.id === "DRINK" && /3 or more days/.test(o.text))));
 
 console.log(failed ? `\n${failed} check(s) FAILED` : "\nAll checks passed");
 process.exit(failed ? 1 : 0);

@@ -166,7 +166,8 @@ export const QUESTIONS: Question[] = [
     id: "T4_TRIED",
     part: 2,
     kind: "multi",
-    prompt: "What you’ve tried",
+    // 2026-12-17, his third note: "What you've tried" was ambiguous. Try what?
+    prompt: "What happened with the hair loss products or treatments you’ve tried?",
     noneText: "I haven’t tried anything yet",
     options: [
       {
@@ -226,7 +227,9 @@ export const QUESTIONS: Question[] = [
           { driver: "vascular", line: "V4" },
         ],
       },
-      { id: "DRINK", text: "I have fewer than 2 alcohol-free days a week", ticks: [{ driver: "oxidative", line: "O2" }] },
+      // 2026-12-17, his third note: 3 to 4 drinking days a week is already too much ("if you drink, once a week").
+      // "3 or more" so a daily drinker ticks it too. On paper in Book 3 §2.1, Find Your Drivers and the study site.
+      { id: "DRINK", text: "I drink alcohol on 3 or more days a week", ticks: [{ driver: "oxidative", line: "O2" }] },
       { id: "SIT", text: "I sit most of the day, and exercise less than twice a week", ticks: [{ driver: "vascular", line: "V4" }] },
       { id: NONE, text: "None of these", none: true },
     ],

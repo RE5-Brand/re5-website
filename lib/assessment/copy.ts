@@ -29,6 +29,27 @@ export const DRIVER_LINES: Record<DriverKey, string> = {
   scalp_surface: "Oil, pH, the yeast and the barrier. Decides whether your scalp accepts or rejects what you put on it",
 };
 
+/** [NEW 2026-12-17] his third note: "a little more detail when explaining the drivers… 2-3 sentences". Written from the
+ *  guide's chapters 3 and 4 and Book 3's driver table (Chapter 1); the Whiting 1993 figures are Book 3's. For his red pen. */
+export const DRIVER_DETAIL: Record<DriverKey, string> = {
+  hormonal:
+    "Your scalp turns testosterone into DHT, and a follicle born sensitive to it reads it as an instruction to make less. Each hair comes back thinner and shorter than the last, while the follicle stays alive. Your genes set the sensitivity; inflammation, poor circulation, smoking, drinking and short sleep turn the volume up.",
+  inflammatory:
+    "A low-grade fire around the follicle that you mostly cannot feel. The follicle spends its energy on defence instead of growth, and treatments work less well: in 1 study, 77 percent regrew on minoxidil without this inflammation, and 55 percent with it.",
+  oxidative:
+    "The cells at the root of a hair are among the fastest-dividing in your body, and they need a steady power supply. Smoking, drinking, bad sleep and stress wear that supply down, and the follicle cuts its output to match. You see it as thinner, duller hair that breaks more easily.",
+  vascular:
+    "A follicle needs a steady blood supply for years. Smoking, sitting still and a body that handles sugar badly make that supply unreliable, and unreliable is enough. It shows as cold hands and feet, and as treatments that respond slowly.",
+  nutritional:
+    "A follicle is one of the fastest-dividing tissues you own, and it is fed last: iron, zinc, vitamin D and protein go to the organs that keep you alive first. When you eat too little of them, or your gut absorbs them poorly, your hair is the first to go without. A blood test tells you which one; a hair gummy only guesses.",
+  structural:
+    "Years of inflammation and tension lay stiff tissue around the follicle, and the scalp starts to feel stuck to the skull. Every growth signal then lands softer, which is why a routine that worked at first can slowly stop working.",
+  growth_signalling:
+    "In pattern loss the follicle is not dead: the stem cells that build a hair are still there. What has gone quiet is the signal that tells them to start. A brake stops the loss but does not press this switch, which is why the stamp, red light and massage are in the plan.",
+  scalp_surface:
+    "Your scalp is an ecosystem: oil, a slightly acid pH, yeast and a barrier. When it is off balance it rejects much of what you put on it, the most common reason a good product gives a poor result. Harsh shampoos, oil left on overnight, fragrance and washing less all push it off balance.",
+};
+
 /** [GUIDE] the tool titles (v1.11). The numbers are keys only; the reader sees the names. */
 export const TOOLS: Record<number, string> = {
   1: "Saw palmetto, CO₂ extract",
@@ -44,6 +65,10 @@ export const TOOLS: Record<number, string> = {
   11: "Scalp massage, and the comb",
   12: "Lower the alcohol, drop the smoking",
 };
+
+/** Tools that carry a gate in the guide. Never named as a first step (his third note, 2026-12-17: He Shou Wu "is a more
+ *  sensitive tool"); on a driver card it shows with its gate. */
+export const GATED_TOOLS: Record<number, string> = { 2: "After a liver blood test" };
 
 /** [GUIDE] "Now turn to your loudest driver": the tools for each driver, by key into TOOLS. */
 export const DRIVER_TOOLS: Record<DriverKey, number[]> = {
@@ -92,7 +117,7 @@ export const SCREEN_CARDS: Record<ScreenKey, { title: string; body: string }> = 
 export const SCREEN_ORDER: ScreenKey[] = ["scar", "patch", "pull", "shed"];
 
 export const COPY = {
-  title: "Your drivers.",
+  title: "Your hair loss drivers.",
   // [NEW 2026-12-17] the list is no longer the guide's chapter 7 list word for word, so the subtitle no longer says so.
   subtitle: "What you ticked, and what it points to.",
 
@@ -160,7 +185,7 @@ export const COPY = {
   startTitle: "Your first 3 steps",
   start1: "Find your drivers",
   start1Done: "Done",
-  start2: (tools: string) => `Start with the tools for your loudest driver: ${tools}.`,
+  start2: "Start with 1 tool for each of your loudest drivers:",
   start2Other: "Take the step in the box at the top first.",
   start2Quiet: "Read about the 8 drivers in your guide, and find yourself on the scale.",
   start3: "Take your day-1 photos and date them. Then follow the week in your guide.",
@@ -207,9 +232,3 @@ export const COPY = {
     "This is a self-check: a read of what you ticked, never a diagnosis. If anything here worries you, a dermatologist is the right next step.",
 };
 
-/** "Saw palmetto, CO₂ extract and He Shou Wu, processed 制何首烏": the tool names, no numbers. */
-export function toolNames(nums: number[]): string {
-  const names = nums.map((n) => TOOLS[n].replace(/^The /, "the "));
-  if (names.length === 1) return names[0];
-  return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
-}

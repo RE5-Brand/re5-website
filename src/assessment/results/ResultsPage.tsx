@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { DriverRead, Reading } from "../../../lib/assessment/types";
-import { COPY, DRIVER_NAMES, DRIVER_TOOLS, SCREEN_CARDS, SCREEN_ORDER, TOOLS, toolNames } from "../../../lib/assessment/copy";
+import { COPY, DRIVER_NAMES, DRIVER_TOOLS, GATED_TOOLS, SCREEN_CARDS, SCREEN_ORDER, TOOLS } from "../../../lib/assessment/copy";
 import { joinWaitlist, Product } from "../../../lib/assessment/kit";
 import { trackEvent } from "../../../lib/assessment/analytics";
 import { stagePhoto } from "../stagePhotos";
@@ -43,7 +43,14 @@ export function ResultsPage({ reading: r, email }: { reading: Reading; email: st
   const leadName = r.loud[0] ? DRIVER_NAMES[r.loud[0].key] : baseDrivers[0] ? DRIVER_NAMES[baseDrivers[0].key] : "None";
   const running = r.drivers.filter((d) => d.base || loudKeys.includes(d.key) || d.ticked >= 2 || d.star).length;
 
-  const start2 = quiet ? (r.otherType ? COPY.start2Other : COPY.start2Quiet) : COPY.start2(toolNames(DRIVER_TOOLS[lead!]));
+  // His third note: the first step names 1 ungated tool for each of the loudest drivers, never He Shou Wu. With fewer
+  // than 2 loud drivers, the base fills the second place.
+  const firstTools: { driver: string; tool: number }[] = [];
+  for (const k of [...r.loud.map((d) => d.key), ...r.base]) {
+    const tool = DRIVER_TOOLS[k].find((n) => !GATED_TOOLS[n]);
+    if (tool && firstTools.length < 2 && !firstTools.some((t) => t.tool === tool)) firstTools.push({ driver: DRIVER_NAMES[k], tool });
+  }
+  const start2 = quiet ? (r.otherType ? COPY.start2Other : COPY.start2Quiet) : COPY.start2;
 
   const join = (p: Product) => {
     const next = Array.from(new Set([...joined, p]));
@@ -253,7 +260,19 @@ export function ResultsPage({ reading: r, email }: { reading: Reading; email: st
           </li>
           <li>
             <span className="step-dot">2</span>
-            <span>{start2}</span>
+            <span>
+              {start2}
+              {!quiet && (
+                <ul className="tool-chips start-tools">
+                  {firstTools.map((t) => (
+                    <li key={t.tool} className="tool-chip">
+                      {TOOLS[t.tool]}
+                      <small>{t.driver}</small>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </span>
           </li>
           <li>
             <span className="step-dot">3</span>
